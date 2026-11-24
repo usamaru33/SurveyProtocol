@@ -8,7 +8,7 @@ v0.3 は v0.2 の英訳(指示の中身は同じ)。
 11-13 のテスト(33 件 × 3 回)は日本語版 prompt_v0.2.txt で行った。再現するときは --prompt v0.2。
 
 使い方:
-    python -X utf8 run_locate.py <ids.txt> <run 番号> [--workers N] [--prompt v0.2|v0.3|v0.4]
+    python -X utf8 run_locate.py <ids.txt> <run 番号> [--workers N] [--prompt v0.2|v0.3|v0.4|v0.5]
 
 出力: runs/<model>/run<k>/<record_id>.json(v0.2)、runs/<model>_<版>/run<k>/(v0.3 以降)。
 CLI の応答そのまま。プロンプトのファイル名・システムプロンプト・モデル ID・実行日時を含む。
@@ -24,6 +24,7 @@ PROMPTS = {
     'v0.2': ('prompt_v0.2.txt', 'あなたは、系統的レビューの文献から指定された箇所を原文のまま抜き出す作業を行います。', MODEL),
     'v0.3': ('prompt_v0.3.txt', 'You extract specified passages, verbatim, from papers in a systematic review.', f'{MODEL}_v0.3'),
     'v0.4': ('prompt_v0.4.txt', 'You extract specified passages, verbatim, from papers in a systematic review.', f'{MODEL}_v0.4'),
+    'v0.5': ('prompt_v0.5.txt', 'You extract specified passages, verbatim, from papers in a systematic review.', f'{MODEL}_v0.5'),
 }
 DEFAULT_PROMPT = 'v0.4'
 
