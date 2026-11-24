@@ -3,15 +3,16 @@
 `fulltext/txt/<record_id>.txt` を 1 件ずつ LLM に渡し、17 列の該当箇所(原文の引用と頁)を
 JSON で受け取って保存する。値の読み取り・判定・分類はさせない。
 
-プロンプト: 既定は英語版 prompt_v0.3.txt(2026-11-24。v0.2 の英訳で、指示の中身は同じ)。
+プロンプト: 既定は英語版 prompt_v0.4.txt(2026-11-24。v0.3 の拾い漏れを受けて、網羅の指示を強めた)。
+v0.3 は v0.2 の英訳(指示の中身は同じ)。
 11-13 のテスト(33 件 × 3 回)は日本語版 prompt_v0.2.txt で行った。再現するときは --prompt v0.2。
 
 使い方:
-    python -X utf8 run_locate.py <ids.txt> <run 番号> [--workers N] [--prompt v0.2|v0.3]
+    python -X utf8 run_locate.py <ids.txt> <run 番号> [--workers N] [--prompt v0.2|v0.3|v0.4]
 
-出力: runs/<model>/run<k>/<record_id>.json(v0.2)、runs/<model>_v0.3/run<k>/(v0.3)。
+出力: runs/<model>/run<k>/<record_id>.json(v0.2)、runs/<model>_<版>/run<k>/(v0.3 以降)。
 CLI の応答そのまま。プロンプトのファイル名・システムプロンプト・モデル ID・実行日時を含む。
-照合は verify_locate.py に <model>_v0.3 を渡す。
+照合は verify_locate.py に <model>_<版> を渡す。
 """
 import json, subprocess, sys, tempfile, datetime, pathlib, concurrent.futures as cf
 
@@ -22,8 +23,9 @@ MODEL = 'claude-sonnet-5-5'
 PROMPTS = {
     'v0.2': ('prompt_v0.2.txt', 'あなたは、系統的レビューの文献から指定された箇所を原文のまま抜き出す作業を行います。', MODEL),
     'v0.3': ('prompt_v0.3.txt', 'You extract specified passages, verbatim, from papers in a systematic review.', f'{MODEL}_v0.3'),
+    'v0.4': ('prompt_v0.4.txt', 'You extract specified passages, verbatim, from papers in a systematic review.', f'{MODEL}_v0.4'),
 }
-DEFAULT_PROMPT = 'v0.3'
+DEFAULT_PROMPT = 'v0.4'
 
 
 def run_one(rid, outdir, cwd, prompt_file, system):
