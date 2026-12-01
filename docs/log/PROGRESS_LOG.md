@@ -2430,3 +2430,4 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
 - weak の典型: 他の研究の紹介(背景)、F 値だけ(n_analyzed)、自分のアバターの記述(social_context)。irrelevant: 著者紹介を参加者と取り違え、実験手続きを非視覚刺激として挙げたもの など
 - 判定する側の誤りもある(例: 「実験者 2 名が同席」を social_context で weak、「手が大きすぎる」の発話を attribution_quote で weak)。正解としては使えない
 - 取りこぼし(3 版の基準で v0.6 が 3 回とも拾わなかった範囲)を正しい位置で見直すと、関係のある文が多い(例: scale_direction「部屋の小さい版と大きい版を作った」、action_contingent「仮想の身体は参加者の動きに合わせて実時間で動いた」)。拾う率の低い列は本当に取りこぼしている可能性が高い
+- 抽出プロンプト v0.7 を作成(未テスト。`run_locate.py` に登録、既定は v0.6 のまま)。v0.6 からの変更: 脚注・柱・e-mail などが文を割っていたら引用を分ける / 名前と数字は 1 字ずつ写す / 項目の定義を書き直し(n_analyzed: 人数を述べる文が無ければ自由度、population: 著者の情報は対象外、scale_direction: 条件の記述・倍率・限界の節、non_visual: 自分の動きによる固有感覚・運動の信号と、他の感覚を遮ったことも含む、non_visual_detail: 渡し方の詳細、視覚の表示は対象外、action_contingent: 視覚運動の同期と受動的な刺激・非同期の統制条件も含む、social_context: 自分のアバターだけの記述は答えにならない・実験者の同席は挙げる、individual_diff: 記録と分析の両方、attribution_quote: 参加者の発言・質問項目・著者の解釈)
