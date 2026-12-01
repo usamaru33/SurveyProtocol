@@ -38,6 +38,7 @@
 >    どちらも計画に入れるかは次回 MTG で決める。
 > 7. **2026-11-21、Rev.33:** (a) は採用した。体形の変化を I のスケール操作に含め、軸 1 の下位区分の判定を `rule.md` §3.3 に書いた。
 >    Phase 3b で落ちた体形の 61 件を再判定するシートは `screening/rescreen_bodyshape/`。Phase 4 の暫定結果は `screening/phase4/provisional_decisions_20261121.csv`(体形 7 件・AR/MR 2 件は保留)。
+> 8. **2026-12-01、再判定の結果を回収:** 61 件 → Phase 4 へ 4 / 除外確定 51 / 要協議 6(`screening/rescreen_bodyshape/README.md` の「結果」)。協議用の Excel は `screening/rescreen_bodyshape/bodyshape_phase4_discussion.xlsx`。協議はこれから。
 
 ---
 
