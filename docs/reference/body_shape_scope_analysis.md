@@ -98,6 +98,10 @@ N のままにするもの:
 - [ ] P3b の 61 件の再判定を誰がやるか
 - [ ] 分類(軸 1)で、体形の変化をどの区分に入れるか(Global / Local。必要なら抽出列 `scale_target` に値を足す)
 
+## 6. 再判定の結果(2026-12-01 追記)
+
+P3b の 61 件の再判定を回収した(著者 61 件、第 2 評価者は著者の Exclude / Unsure の 57 件)。著者 Include 4 件は Phase 4 へ、両者 Exclude 51 件は除外が確定、6 件は要協議(Unsure を含む)。Phase 4 に戻りうるのは 4〜10 件で、61 件の大半は体形の語が偶然一致しただけだった。内訳は `screening/rescreen_bodyshape/README.md`、協議用のシートは `screening/rescreen_bodyshape/bodyshape_phase4_discussion.xlsx`。
+
 ## 関連
 
 - 追跡の全リスト: `outputs/body_shape_trace.csv`(696 件。列: Key, rid, year, title, venue, terms, stage)
