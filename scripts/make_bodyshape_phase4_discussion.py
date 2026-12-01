@@ -53,6 +53,19 @@ OUT = RB / "bodyshape_phase4_discussion.xlsx"
 #   body_shape_scope_analysis.md §2 の「Phase 4 に残っている 14 件」の表にあって trace に無い R0340e93be・Rd7aadd900・Rf838e7bc8
 EXTRA_P4 = ["Ra5a5d6c99", "Rbf6ceaeaf", "Ra25fcb8cd", "R0340e93be", "Rd7aadd900", "Rf838e7bc8"]
 
+# D: 体形ではないが、Phase 4 の採択を確定するのに残っている未決(暫定判定の 149 件の中)
+D_STATE = {
+    "R1738ef812": "協議では Include。「arXiv 要確認」のメモが残っている(査読版があるか。S 基準: 原著論文か)。",
+    "Rbe2e9ecd2": "全文未取得・未配布。fulltext/identification_notes.md では「論文ではない(会議録の序文)。全文取得は不要」。"
+                  "Exclude(S: 原著論文でない)にするかを確認。",
+}
+# AR/MR の扱い待ちの保留(C の中の 2 件)
+ARMR = {"R36d0a0077", "R52ad50380"}
+# E: Phase 3a のキーワード除外から戻すか(Phase 3 の協議案件)。Phase 4 の 149 件の外
+E_ID = "6X75UZKY"
+E_STATE = ("Phase 3a で `mixed reality` / `mr` により除外(ルールどおり。スケール操作に関わるのは `mixed reality` / `mr` 除外 19 件中この 1 件)。"
+           "著者は戻したい意向(PROGRESS_LOG 2026-10-17〜19)。AR/MR の扱いの決定とセット。戻す場合は Phase 4 の全文評価が要る。")
+
 # 再判定で要協議になった記録の論点(各評価者のメモからの要約)
 ISSUE = {
     "Rb95bd4ffb": "著者 Unsure: 食品のポーションサイズ(環境内オブジェクトのサイズ操作)を I とみなすか。WATANABE は Exclude。",
@@ -66,7 +79,7 @@ ISSUE = {
 NAVY = "1F3864"
 HEAD = PatternFill("solid", fgColor=NAVY)
 INPUT = PatternFill("solid", fgColor="FFF2CC")
-GRP = {"A": "E2EFDA", "B": "FCE4D6", "C": "DDEBF7"}
+GRP = {"A": "E2EFDA", "B": "FCE4D6", "C": "DDEBF7", "D": "EDEDED", "E": "FFF2CC"}
 THIN = Side(style="thin", color="BFBFBF")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 WRAP = Alignment(wrap_text=True, vertical="top")
@@ -135,7 +148,7 @@ def load_rescreen():
 # ---------------------------------------------------------------- Phase 4 の読み込み
 def load_phase4():
     trace = list(csv.DictReader(open(ROOT / "outputs" / "body_shape_trace.csv", encoding="utf-8-sig")))
-    ids = [r["rid"] for r in trace if r["stage"].startswith("Phase4")] + EXTRA_P4
+    ids = [r["rid"] for r in trace if r["stage"].startswith("Phase4")] + EXTRA_P4 + list(D_STATE)
     ids = list(dict.fromkeys(ids))
     prov = {r["record_id"]: r for r in csv.DictReader(open(P4 / "provisional_decisions_20261121.csv", encoding="utf-8-sig"))}
     meta = {}
@@ -166,6 +179,14 @@ def load_phase4():
         out.append({"id": i, "title": title, "year": m.get("year", ""), "venue": clean(m.get("venue")),
                     "abstract": clean(m.get("abstract")), "prov": p, "ev": {w: ev[w].get(i) for w in ev}})
     return out
+
+
+def load_e():
+    for x in csv.DictReader(open(ROOT / "data" / "pipeline" / "step3_kw_excluded.csv", encoding="utf-8-sig")):
+        if x["Key"] == E_ID:
+            return {"id": E_ID, "year": x["Publication Year"], "title": clean(x["Title"]), "venue": clean(x["Publication Title"]),
+                    "abstract": clean(x["Abstract Note"])}
+    raise SystemExit("6X75UZKY が step3_kw_excluded.csv に無い")
 
 
 # ---------------------------------------------------------------- 書式
@@ -283,9 +304,18 @@ def main():
     # ---- Phase 4 協議
     ws3 = wb.create_sheet("Phase4協議")
     labels = ["区分", "ID", "年", "タイトル", "現在の状態 / 論点", "著者", "Kataoka", "WATANABE", "要旨",
-              "協議の結果 ★", "除外理由 ★", "協議メモ ★"]
-    header(ws3, 1, labels, [7, 13, 6, 52, 50, 48, 48, 48, 70, 14, 28, 36])
+              "協議の結果 ★", "除外理由 ★", "協議メモ ★", "最終(自動)"]
+    header(ws3, 1, labels, [7, 13, 6, 52, 50, 48, 48, 48, 70, 14, 28, 36, 13])
     n = 2
+    in149_dec = Counter()
+
+    def final_formula(kind, prov_dec):
+        if kind == "A":
+            return f'=IF(J{n}<>"",J{n},"全文評価へ")'
+        if prov_dec in ("Include", "Exclude"):
+            return f'=IF(J{n}<>"",J{n},"{prov_dec}")'
+        return f'=IF(J{n}<>"",J{n},"")'
+
     for kind in ("A", "B"):
         for r in sorted([r for r in recs if r["kind"] == kind], key=lambda r: r["id"]):
             if kind == "A":
@@ -299,26 +329,83 @@ def main():
                 if not cells[w]:
                     cells[w] = "(担当外)" if kind == "B" else "(見ていない)"
             put(ws3, n, [kind, r["id"], r["year"], r["title"], state, cells["著者"], cells["Kataoka"], cells["WATANABE"],
-                         r["abstract"], None, None, None], fill=GRP[kind], input_cols=(10, 11, 12))
+                         r["abstract"], None, None, None, final_formula(kind, "")], fill=GRP[kind], input_cols=(10, 11, 12))
             n += 1
-    for r in sorted(p4, key=lambda r: r["id"]):
-        p = r["prov"]
-        state = f"{p['status']} / 暫定判定: {p['decision'] or '(空)'} {p['reason']}\n{p['note'][:300]}" if p else "(暫定判定に無い)"
-        put(ws3, n, ["C", r["id"], r["year"], r["title"], state, fmt_p4(r["ev"]["著者"]), fmt_p4(r["ev"]["Kataoka"]),
-                     fmt_p4(r["ev"]["WATANABE"]), r["abstract"], None, None, None], fill=GRP["C"], input_cols=(10, 11, 12))
-        n += 1
+    e = load_e()
+    put(ws3, n, ["E", e["id"], e["year"], e["title"], E_STATE, "", "", "", e["abstract"], None, None, None,
+                 final_formula("E", "")], fill=GRP["E"], input_cols=(10, 11, 12))
+    n += 1
+    for grp in ("C", "D"):
+        for r in sorted([r for r in p4 if (r["id"] in D_STATE) == (grp == "D")], key=lambda r: r["id"]):
+            p = r["prov"]
+            head = "【AR/MR の扱い待ち】" if r["id"] in ARMR else ""
+            state = (head + (D_STATE[r["id"]] + "\n" if r["id"] in D_STATE else "") +
+                     (f"{p['status']} / 暫定判定: {p['decision'] or '(空)'} {p['reason']}\n{p['note'][:300]}" if p else "(暫定判定に無い)"))
+            dec = p["decision"] if p else ""
+            in149_dec[dec] += 1
+            put(ws3, n, [grp, r["id"], r["year"], r["title"], state, fmt_p4(r["ev"]["著者"]), fmt_p4(r["ev"]["Kataoka"]),
+                         fmt_p4(r["ev"]["WATANABE"]), r["abstract"], None, None, None, final_formula(grp, dec)],
+                fill=GRP[grp], input_cols=(10, 11, 12))
+            n += 1
     last = n - 1
-    dv1 = DataValidation(type="list", formula1='"Include,Exclude,保留"', allow_blank=True)
+    dv1 = DataValidation(type="list", formula1='"Include,Exclude,保留,全文評価へ"', allow_blank=True)
     dv2 = DataValidation(type="list", formula1='"' + ",".join(REASONS) + '"', allow_blank=True)
     ws3.add_data_validation(dv1)
     ws3.add_data_validation(dv2)
     dv1.add(f"J2:J{last}")
     dv2.add(f"K2:K{last}")
-    ws3.auto_filter.ref = f"A1:L{last}"
+    ws3.auto_filter.ref = f"A1:M{last}"
     for rr in range(2, last + 1):
         ws3.row_dimensions[rr].height = 150
-    ws3.cell(last + 2, 1, "区分: A=再判定で Include / B=再判定で要協議 / C=Phase 4 に元からある体形の記録。"
-                          "C の判定欄は Phase 4 の各評価者の 6 基準(Y/N/?)と、そこから出した判定。")
+    ws3.cell(last + 2, 1, "区分: A=再判定で Include / B=再判定で要協議 / E=Phase 3a の除外から戻すか / "
+                          "C=Phase 4 に元からある体形の記録 / D=体形以外の Phase 4 の未決。")
+    ws3.cell(last + 3, 1, "協議の結果: Include / Exclude / 保留(決まらない)/ 全文評価へ(A・B・E だけ。Phase 4 の全文評価に回す)。"
+                          "空欄のままなら最終(自動)は暫定判定(A は「全文評価へ」)。")
+
+    # ---- 採択集計
+    ws4 = wb.create_sheet("採択集計")
+    ws4.column_dimensions["A"].width = 58
+    ws4.column_dimensions["B"].width = 12
+    ws4.column_dimensions["C"].width = 64
+    base_inc_out = 53 - in149_dec["Include"]
+    base_exc_out = 86 - in149_dec["Exclude"]
+    A_ = f"Phase4協議!$A$2:$A${last}"
+    M_ = f"Phase4協議!$M$2:$M${last}"
+
+    def cnt_f(kinds, val):
+        return "=" + "+".join(f'COUNTIFS({A_},"{k}",{M_},"{val}")' for k in kinds)
+
+    def undecided(kinds):
+        return "=" + "+".join(f'COUNTIFS({A_},"{k}",{M_},"{v}")' for k in kinds for v in ("", "保留"))
+
+    ws4["A1"] = "Phase 4 採択の集計(「Phase4協議」の最終(自動)から自動計算)"
+    ws4["A1"].font = Font(bold=True, size=14)
+    rows = [
+        ("■ Phase 4 の対象 149 件", None, None),
+        ("このシートの外で暫定確定済み: Include", base_inc_out, f"暫定確定 Include 53 − このシートの C・D にある {in149_dec['Include']}"),
+        ("このシートの外で暫定確定済み: Exclude", base_exc_out, f"暫定確定 Exclude 86 − このシートの C・D にある {in149_dec['Exclude']}"),
+        ("C・D の最終: Include", cnt_f("CD", "Include"), None),
+        ("C・D の最終: Exclude", cnt_f("CD", "Exclude"), None),
+        ("C・D の未決(保留・空欄)", undecided("CD"), "0 になれば 149 件がすべて決まる"),
+        ("採択(Include)", "=B3+B5", None),
+        ("除外(Exclude)", "=B4+B6", None),
+        ("確認: 合計(149 になる)", "=B8+B9+B7", "暫定確定 139 の外の 保留 9・未配布 1 を含めて 149"),
+        (None, None, None),
+        ("■ 全文評価がまだ要る記録(A・B・E。149 件の外)", None, None),
+        ("全文評価へ", cnt_f("ABE", "全文評価へ"), "2 名が全文を読んで 6 基準で判定する(ここでは採択できない)"),
+        ("Exclude", cnt_f("ABE", "Exclude"), None),
+        ("未決(保留・空欄)", undecided("ABE"), None),
+        (None, None, None),
+        ("注意", None, None),
+        ("・A・B・E は Phase 4 の対象 149 件の外。全文評価に回すと決めた記録は、全文の判定が済むまで採択が確定しない。", None, None),
+        ("・C の「暫定確定」の記録も、Rev.33 に照らして見直す対象として載せている(空欄のままなら暫定のまま)。", None, None),
+    ]
+    for r_i, (a_, b_, c_) in enumerate(rows, 2):
+        ws4.cell(r_i, 1, a_)
+        ws4.cell(r_i, 2, b_)
+        ws4.cell(r_i, 3, c_)
+        if a_ and a_.startswith(("■", "注意")):
+            ws4.cell(r_i, 1).font = Font(bold=True)
 
     wb.save(OUT)
     print(f"保存: {OUT}")
