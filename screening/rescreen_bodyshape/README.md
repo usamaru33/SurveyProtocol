@@ -22,9 +22,35 @@ Phase 3b で Exclude にした記録のうち、題名か要旨に体形の語�
 | `targets.csv` | 対象 61 件の割当(`second_reviewer`)と前回の判定(協議リスト内 17 件は最終判定と両評価者の理由、外 44 件は stage 2 の判定・理由)。**評価者には配らない** | する |
 | `rescreen_sheet_author.xlsx` | 第 1 段: 著者(61 件) | しない(独立性) |
 | `rescreen_stage2_sheet_<id>.xlsx` | 第 2 段(著者の記入後に `--stage2` で生成)。著者の判定は入れない | しない |
+| `result/` | 回収した第 2 段のシート(Kataoka 23 件、WATANABE 34 件。2026-12-01 に確認) | しない(独立性) |
+| `bodyshape_phase4_discussion.xlsx` | 結果の集計と Phase 4 協議用のシート(下の節)。`scripts/make_bodyshape_phase4_discussion.py` で作る(入力は読むだけ。何度作り直してもよいが、★ の記入欄に書いた後は上書きしない) | しない(全評価者の判定を並べるため) |
 
 - 生成: `python -X utf8 scripts/make_bodyshape_rescreen.py`(第 1 段)/ `--stage2`(第 2 段)。既存の xlsx は上書きしない。`--force` でも記入済みのセルがあれば止まる。
 - 書式は Phase 3b の `make_screening_xlsx.py` をそのまま使う(判定・除外理由のプルダウン、条件付き書式、記入列以外のロック)。前回の判定はシートに入れない。
 - 対象の選び方: `scripts/trace_body_shape.py` の語のリスト `SHAPE`(事前に固定)に当たり、Phase 3b で落ちたもの。語が偶然一致しただけの論文も含む。
 - 規則: `rule.md` Rev.33。シートの「はじめに」にその文言を載せた。
-- 集計(未実装): 回収後、Phase 4 に戻る件数を出す。
+
+## 結果(2026-12-01 回収)
+
+著者 61 件、第 2 段は Kataoka 23 件・WATANABE 34 件(著者が Exclude / Unsure にした 57 件すべて。割当どおり、空欄なし)。
+
+| 区分 | 件数 | 行き先 |
+|---|---|---|
+| 著者 Include | 4 | Phase 4 の全文評価へ(1 人で通す) |
+| 著者 Exclude / Unsure → 第 2 評価者も Exclude | 51 | 除外が確定 |
+| 著者 Exclude / Unsure → どちらかが Unsure | 6 | 協議(Phase 4 に戻りうる最大 6) |
+| 計 | 61 | Phase 4 に戻りうるのは 4〜10 件 |
+
+- **Phase 4 へ**: `R0877910b9`(full body illusion、前回は O で除外)・`R70f315a56`(身体満足度の測定)・`R9b217661f`(過体重アバターの歩行)・`Rd218a66ce`(摂食バイアス)。前回は `R0877910b9`・`R9b217661f` が Phase 3b の協議で最終 Exclude、`R70f315a56`・`Rd218a66ce` は協議リスト外(著者と第 2 評価者がともに Exclude)。
+- **要協議 6 件**: `Rb95bd4ffb`(食品ポーションサイズ)・`Rc00ad1392`(群衆の体型判断)・`Rc41cf0d9e`(筋肉質アバター)・`Rd70fe1d6d`(他者アバターへのハグ)・`Rea00bfc8d`(Virtual Caliper)・`Rea2b5d9b3`(ED 女性のシルエット尺度)。第 2 評価者の Unsure 4 件のうち Kataoka の 3 件(`Rc00ad1392`・`Rc41cf0d9e`・`Rd70fe1d6d`)は「HMD を使っているか要旨から分からない」、WATANABE の 1 件(`Rea2b5d9b3`)はメモなし。
+- **除外 51 件の理由**: 著者は I(スケール操作なし)14・S(実験なし)10・S(原著でない)9・スコープ外 9・P 5・I(HMD でない)4。第 2 評価者は I(スケール操作なし)21・I(HMD でない)18・P 6・S(原著でない)4 ほか。理由まで一致したのは 20 件(除外の確定には理由の一致は要らない)。多くは体形の語が偶然一致しただけの論文(栄養・運動・臨床)。
+- 第 2 評価者が Include にした記録は 0 件。著者の除外理由が空欄の Exclude が 1 件(`Rc41cf0d9e`。要協議)。
+- 校正セットを設けていないので、この段の一致(κ)は出していない(上の「手続き」参照)。
+
+### Phase 4 協議用の Excel
+
+`bodyshape_phase4_discussion.xlsx`。シート「要約」「再判定の結果」(61 件)「Phase4協議」。「Phase4協議」は次の 3 区分で、右の ★ 3 列(協議の結果・除外理由・協議メモ)が記入欄。
+
+- A: 再判定で Include の 4 件
+- B: 再判定で要協議の 6 件(論点を要約して付けた)
+- C: Phase 4 に元からある体形の 20 件(`body_shape_trace.csv` の「Phase4 対象」14 件 + 保留の 3 件 + 分析メモ §2 の表にある 3 件)。各評価者の 6 基準と暫定判定を並べた。`R52ad50380` は体形ではなく視点の高さ(語の一致で入った。保留は AR/MR の扱い)。

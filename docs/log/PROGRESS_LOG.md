@@ -2394,3 +2394,12 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
 - 同じ 33 件 × 3 回(claude-sonnet-5-5、99 回すべて成功、6.1 ドル)。v0.2 と同じ照合規則で比較: 引用 3,386 個(v0.2 は 4,470)、本文と一致 99.5%(同じ)、本文と一致しない 17 個(v0.2 は 21)、3 回に共通する箇所がある組 457/533(v0.2 は 496/546)、文字列として同じ組 174(v0.2 は 123)、3 回とも 0 件 28 組(v0.2 は 15)。
 - 英語版は範囲を絞る: v0.2 が引用した文字の 62% を v0.3 も引用、逆は 85%。英語版だけ 0 件の 13 組は大半が関係の薄い箇所だったが、`Rf838e7bc8` の `scale_direction`(体形の変化の記述)は見落とし。
 - 未了: 一致しない 17 個の原因の分類、見落としの範囲の確認(人が本文を読む)、どちらの版で本番を回すかの判断。表は `screening/phase4/README.md`。
+
+### 2026-12-01 — 体形の Phase 3b 再判定の結果を回収・集計し、Phase 4 協議用の Excel を作成
+- `screening/rescreen_bodyshape/result/` に第 2 評価者 2 名のシートが入った(Kataoka 23 件、WATANABE 34 件)。著者の Exclude / Unsure 57 件に過不足なく対応(割当どおり、空欄なし)。
+- 結果(61 件): 著者 Include 4 → Phase 4 へ / 両者 Exclude 51 → 除外確定 / どちらかが Unsure 6 → 協議。Phase 4 に戻りうるのは 4〜10 件。第 2 評価者の Include は 0 件。内訳と件名は `screening/rescreen_bodyshape/README.md` の「結果」。
+- 気づいた点: 著者の除外理由が空欄の Exclude が 1 件(`Rc41cf0d9e`、要協議なので協議で確認)。除外 51 件のうち除外理由まで一致したのは 20 件(理由は集計のみで結果には影響しない)。第 2 評価者の Unsure 4 件のうち Kataoka の 3 件は「HMD を使っているか要旨から分からない」(WATANABE の 1 件はメモなし)。
+- `scripts/make_bodyshape_phase4_discussion.py` を追加し、`bodyshape_phase4_discussion.xlsx` を生成(要約 / 再判定の結果 / Phase4協議)。Phase4協議は A 再判定 Include 4・B 要協議 6・C Phase 4 に元からある体形 20 件で、各評価者の判定を並べ、協議の結果・除外理由・メモの記入欄を付けた。
+- 未了: 協議(A の 4 件は全文評価へ、B の 6 件と C の保留分を Rev.33 で決める)、Phase 4 の保留 9 件の確定、`score_fulltext.py --final`。Phase 3b の最終判定への反映(`final_decisions.csv`)は協議のあと。
+- 手続きは凍結中の Phase 3b・Phase 4 の判定シートには触れていない(読み取りのみ)。
+
