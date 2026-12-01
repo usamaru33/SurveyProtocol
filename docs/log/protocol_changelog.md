@@ -29,6 +29,7 @@
 - **逸脱として報告する。** Phase 3b は 2026-08-19 に凍結済みで、その後の基準の明確化になる。Threats to Validity に、明確化の時期・理由・再判定の対象と結果を書く。
 - `rule.md`(Phase 4 の運用・§3.3(1))、`phase4_reviewer_guide.md` §3(I_scale)、`taxonomy_coding_definition.md` §1.1。Phase 3b の判定シート・統制語彙は変えない(凍結のまま)。再判定は別のシートで行う。
 - Phase 4 の暫定結果(Include 53 / Exclude 86 / 保留 9)のうち、保留の体形 7 件がこの規則で決まる。
+- **再判定の結果(2026-12-01 追記)。** 61 件のうち、著者 Include 4(Phase 4 へ)、両者 Exclude 51(除外確定)、どちらかが Unsure 6(協議)。第 2 評価者(Kataoka 23・WATANABE 34 件)が Include にした記録は 0 件。校正セットを設けていないので、この段の一致(κ)は報告しない(Phase 4 の κ で確かめる)。除外理由まで一致したのは除外 51 件中 20 件(除外の確定には不要)。内訳は `screening/rescreen_bodyshape/README.md`、協議用のシートは `screening/rescreen_bodyshape/bodyshape_phase4_discussion.xlsx`。協議の結果は決まりしだいここに足す。
 - 未決(MTG): 操作がなく身体サイズの推定だけを測るもの(多感覚刺激が身体サイズの知覚に関わるように設計されていれば、今の規則で Y になりうる)、筋肉量の変化(規則上は Y だが、O で落ちうる)。
 - `main.tex`: 未確認(原稿の承認ゲートの対象)。
 
