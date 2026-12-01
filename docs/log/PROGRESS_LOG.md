@@ -2400,6 +2400,12 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
 - 拾う率(4 版のどれかが 3 回とも挙げた範囲を 1 回で含む率、`recall_compare.py`): v0.2 86% / v0.3 71% / v0.4 80% / v0.5 84%。本文との一致は 4 版とも 99.3〜99.5%。v0.4 は使用量の上限で 41 回失敗し、回し直した(失敗分は `runs/claude-sonnet-5-5_v0.4/failed_20261124/`)。
 - 未了: v0.5 で低い列(`scale_direction`・`action_contingent` など)の手当て、どの版で本番を回すかの判断、人による見落としの確認。
 
+### 2026-11-27 — 体形の再判定: 第 1 段を回収、第 2 段のシートを作成
+- 著者の第 1 段(61 件)を回収: Include 4 / Unsure 2 / Exclude 55。Include の 4 件は 1 人で通して Phase 4 へ(`R0877910b9` `R70f315a56` `R9b217661f` `Rd218a66ce`)
+- `make_bodyshape_rescreen.py --stage2` で第 2 段を作成: Kataoka 23 件 / Watanabe 34 件(Exclude と Unsure の 57 件。著者の判定はシートに入れていない)。OneDrive の再判定フォルダに置いた
+- Exclude の `Rc41cf0d9e` は除外理由が空欄(第 2 段の振り分けには影響しない)
+- 未了: 対象を広げるか(`SHAPE` に無い体形の語で 53 件が追加で当たる。判断待ち)、第 2 段の回収と集計
+
 ### 2026-12-01 — 体形の Phase 3b 再判定の結果を回収・集計し、Phase 4 協議用の Excel を作成
 - `screening/rescreen_bodyshape/result/` に第 2 評価者 2 名のシートが入った(Kataoka 23 件、WATANABE 34 件)。著者の Exclude / Unsure 57 件に過不足なく対応(割当どおり、空欄なし)。
 - 結果(61 件): 著者 Include 4 → Phase 4 へ / 両者 Exclude 51 → 除外確定 / どちらかが Unsure 6 → 協議。Phase 4 に戻りうるのは 4〜10 件。第 2 評価者の Include は 0 件。内訳と件名は `screening/rescreen_bodyshape/README.md` の「結果」。
