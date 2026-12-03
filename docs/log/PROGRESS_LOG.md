@@ -2444,3 +2444,8 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
   - 残った取りこぼし: 「Alternatively, people with increased IPD perceived that the external world as having shrank…」(R5cf20a82b)は 0/3(main_finding・scale_direction にだけ入れた。「他の項目にも入る引用もここに挙げる」は効き切っていない)、眼高で大きさを判断したという著者の説明(R5c8c33de9)は 1/3、子どもらしいふるまいの観察(R88c4ee3a5)は 0/3(関係は弱め)
   - 文字単位の拾う率(3 版の基準)は attribution_quote 0.44 で v0.7 と同じ。ただし同じ文が論文の 2 か所にあり別の方を引いた場合(R5cf20a82b「Thus, when the conviction…」は 3 回とも挙げている)や、文の後半だけ引いた場合を取りこぼしと数えるので、低く出る。全体は 0.77(v0.7 0.73、v0.6 0.79)
   - 変えたのは attribution_quote だけだが、他の列も回ごとに揺れる(device 0.72 → 0.81、non_visual_detail 0.47 → 0.39 など)。5 件では版の差と揺れを分けられない
+- **v0.8 を 33 件に広げたテスト(2026-12-03、承認済み。残り 28 件 × 3 回、失敗 0、$5.66。見込み $5.1)**。5 件の試しと合わせて 33 件 × 3 回($6.86)
+  - 測り方: 基準を作る版に入っていると有利になる(v0.8 を基準に入れると v0.8 81% / v0.6 74%、外すと 77% / 84% と逆転する)。各版を「自分以外の 3 版(v0.2・v0.5・v0.6・v0.8 のうち)が 3 回とも挙げた範囲」で測った(leave-one-out)
+  - 全体の拾う率: v0.2 0.71 / v0.5 0.70 / v0.6 0.73 / **v0.8 0.77**。上がった列(v0.6 → v0.8): attribution_quote 0.49 → 0.73、non_visual 0.57 → 0.79、social_context 0.41 → 0.60、action_contingent 0.52 → 0.69、scale_direction 0.60 → 0.74、n_analyzed 0.72 → 0.81。下がった列: main_finding 0.85 → 0.75、null_effect 0.82 → 0.75、device 0.94 → 0.93
+  - 引用 5,555(v0.6 4,530、+23%)。全回空 4(v0.6 17)。本文との一致 99.0%(v0.6 99.1%)、PARTLY 47(v0.6 39)
+  - 採否は未決
