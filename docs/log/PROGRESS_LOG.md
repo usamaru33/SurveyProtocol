@@ -2449,3 +2449,8 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
   - 全体の拾う率: v0.2 0.71 / v0.5 0.70 / v0.6 0.73 / **v0.8 0.77**。上がった列(v0.6 → v0.8): attribution_quote 0.49 → 0.73、non_visual 0.57 → 0.79、social_context 0.41 → 0.60、action_contingent 0.52 → 0.69、scale_direction 0.60 → 0.74、n_analyzed 0.72 → 0.81。下がった列: main_finding 0.85 → 0.75、null_effect 0.82 → 0.75、device 0.94 → 0.93
   - 引用 5,555(v0.6 4,530、+23%)。全回空 4(v0.6 17)。本文との一致 99.0%(v0.6 99.1%)、PARTLY 47(v0.6 39)
   - 採否は未決
+- **AI による点検(v0.6 と v0.8、2026-12-03、承認済み、$1.51)**: `screening/phase4/ai_extraction/judge_quotes.py`(12/01 の試行を広げたもの。結果は `runs/judge_v06_v08.json`、追跡外)。Sonnet 5.5 に引用の前後 400 字と v0.8 の項目の定義を渡し、relevant / weak / irrelevant を判定させた。両版を同じ呼び出しに混ぜ、版は伏せた。道具の点検で、採否・分類には使わない。判定する側も誤る
+  - 精度(各版の 1 回目から項目ごとに 15 個、計 255 個ずつ): relevant v0.6 83% / v0.8 82%、irrelevant 13 / 10。v0.8 で良くなった列: attribution_quote 6 → 11 / 15。weak が増えた列: population・scale_direction・action_contingent(2〜3 → 4〜5)
+  - 取りこぼし(自分以外の版が 3 回とも挙げ、その版が 3 回とも挙げなかった 30 字以上の範囲から項目ごとに最大 10 個): 取りこぼしの数 v0.6 343 / v0.8 194。判定で relevant の割合を掛けた「関係のある取りこぼし」の推定は v0.6 約 197 / v0.8 約 103
+  - main_finding の低下は本物: v0.8 の取りこぼし 21 個、見た 10 個すべて relevant(結果の要点・考察の冒頭)。null_effect の低下は見かけ: v0.8 の取りこぼし 19 個のうち見た 10 個は relevant 1・weak 5・irrelevant 4
+  - 次の候補: main_finding の定義だけを直した v0.9
