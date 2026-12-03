@@ -13,8 +13,8 @@ make_bodyshape_fulltext_sheets.py — 体形の追加分(Phase 3b 再判定 → 
   - 「Phase4協議」で区分 C・【保留: 体形の扱い】の記録(Phase 4 本体で判定済み。Rev.33 の規則で判定し直す)
   を読む(Excel は読むだけ)。
 
-【割当】 再判定から来た記録は本体と同じ `assign()`(record_id 昇順に 3 ペアへ順に、抽出担当はペア内で交互)。
-  保留の記録は、全文を読んだ本体のペア・抽出担当のまま(`screening/phase4/assignment.csv`)。
+【割当】 両方を合わせた全件に、本体と同じ `assign()`(Rev.29 の均等化: record_id 昇順に 3 ペアへ順に、
+  抽出担当はペア内で交互)。保留の記録も本体のペアは引き継がない(Rev.34)。
 【PDF】 `--pdf-dir/<record_id>.pdf` があれば `<who>/pdf/<論文名>.pdf` にコピーしてリンクする。
   無い記録も行には載せ、PDF 欄に「未取得(追って配布)」と書く(本体と違い、未取得でも割当表どおり載せる)。
 
@@ -82,7 +82,6 @@ def main() -> None:
     missing = [i for i in ids if i not in meta]
     if missing:
         sys.exit(f"[ERROR] targets.csv に無い: {missing}")
-    plan = M.assign(ids)
     src = {rid: a.pdf_dir for rid in ids}
 
     hold = load_hold(a.discussion)
@@ -91,12 +90,12 @@ def main() -> None:
     by_rid = M.load_screening_meta(ROOT / "screening")
     for rid in hold:
         r = p4[rid]
-        plan[rid] = {k: r[k] for k in ("pair", "reviewer_a", "reviewer_b", "extractor")}
         venue, year = (by_doi.get(r["doi"].lower()) or by_title.get(M.norm_title(r["title"]))
                        or by_rid.get(rid) or ("", ""))
         meta[rid] = {"title": r["title"], "doi": r["doi"], "venue": venue, "year": year}
         src[rid] = a.phase4_pdf_dir
     ids = ids + hold
+    plan = M.assign(ids)
 
     info, used = {}, set()
     for rid in sorted(ids):
