@@ -2439,3 +2439,8 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
 - attribution_quote の取りこぼしは 2 種類: (1) 質問項目「It feels as if my body has become larger.」「…the virtual city has become smaller.」(R5cf20a82b)を v0.7 は outcome_measures にだけ入れた(v0.6 は 3 回とも attribution_quote)。項目をまたいで同じ引用を重ねないようにしている。(2) 著者の解釈の文(R88c4ee3a5「子どもの視点で自分の大きさを環境と比べやすかった」、R5c8c33de9「自分の眼高で物の大きさを判断した」)。v0.7 の定義が体験の言葉の例に寄り、v0.6 の「何が原因と述べられているか」が消えた
 - 抽出プロンプト v0.8 を作成(未テスト。`run_locate.py` に登録、既定は v0.6 のまま)。v0.7 からの変更は attribution_quote だけ: 「原因として述べられているか」に戻し、(a) 参加者の言葉、(b) 質問項目・評定尺度、(c) 著者の説明(自分の眼高・身体を物差しにする、自分と環境の大きさを比べる、別の説明、どちらに帰属するかの議論)を挙げ、他の項目にも入る引用もここに重ねて挙げるよう明記
 - 同じ「重ねない」傾向が他の列(device・outcome_measures・social_context の低下)にも効いている可能性はあるが未確認。一般規則として足すかは未決
+- **v0.8 のテスト(2026-12-03、承認済み。v0.7 と同じ 5 件 × 3 回、失敗 0、$1.20)**: 引用 899(v0.7 780)、うち attribution_quote 77(v0.7 34)。本文との一致 99.0%(v0.7 99.4%)
+  - 狙った箇所は直った(3 回中何回拾ったか、v0.7 → v0.8): 質問項目「…my body has become larger」1 → 3、「…the virtual city has become smaller」0 → 3、「子どもの視点で自分の大きさを環境と比べやすかった」0 → 3
+  - 残った取りこぼし: 「Alternatively, people with increased IPD perceived that the external world as having shrank…」(R5cf20a82b)は 0/3(main_finding・scale_direction にだけ入れた。「他の項目にも入る引用もここに挙げる」は効き切っていない)、眼高で大きさを判断したという著者の説明(R5c8c33de9)は 1/3、子どもらしいふるまいの観察(R88c4ee3a5)は 0/3(関係は弱め)
+  - 文字単位の拾う率(3 版の基準)は attribution_quote 0.44 で v0.7 と同じ。ただし同じ文が論文の 2 か所にあり別の方を引いた場合(R5cf20a82b「Thus, when the conviction…」は 3 回とも挙げている)や、文の後半だけ引いた場合を取りこぼしと数えるので、低く出る。全体は 0.77(v0.7 0.73、v0.6 0.79)
+  - 変えたのは attribution_quote だけだが、他の列も回ごとに揺れる(device 0.72 → 0.81、non_visual_detail 0.47 → 0.39 など)。5 件では版の差と揺れを分けられない
