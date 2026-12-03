@@ -43,7 +43,8 @@ def parse(rec):
     r = rec['response'].get('result', '') if isinstance(rec['response'], dict) else ''
     r = r.strip()
     m = re.search(r'\{.*\}', r, flags=re.S)
-    return json.loads(m.group(0)) if m else None
+    # 引用の中に改行をそのまま写した出力がある(2026-12-03 v0.8 R2bc2509b2 run2)。文字列内の制御文字は許す
+    return json.loads(m.group(0), strict=False) if m else None
 
 
 def load(model, k):
