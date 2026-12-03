@@ -10,7 +10,7 @@ JSON で受け取って保存する。値の読み取り・判定・分類はさ
 v0.2(日本語)〜v0.5 は、論文を末尾に置き、全文をそのまま渡す。再現するときは --prompt v0.2 など。
 
 使い方:
-    python -X utf8 run_locate.py <ids.txt> <run 番号 | 1,2,3> [--workers N] [--prompt v0.2|…|v0.7]
+    python -X utf8 run_locate.py <ids.txt> <run 番号 | 1,2,3> [--workers N] [--prompt v0.2|…|v0.8]
 
 run 番号を「1,2,3」のように並べると、論文ごとに 1 回目を終えてから残りを同時に回す。2 回目以降は
 1 回目が書いたキャッシュを読むので、入力のトークンは 1 論文あたりほぼ 1 回分で済む(キャッシュは結果を変えない)。
@@ -33,6 +33,7 @@ PROMPTS = {
     'v0.5': ('prompt_v0.5.txt', SYS_EN, f'{MODEL}_v0.5', False),
     'v0.6': ('prompt_v0.6.txt', SYS_EN, f'{MODEL}_v0.6', True),
     'v0.7': ('prompt_v0.7.txt', SYS_EN, f'{MODEL}_v0.7', True),   # 2026-12-01。未テスト(既定にはしない)
+    'v0.8': ('prompt_v0.8.txt', SYS_EN, f'{MODEL}_v0.8', True),   # 2026-12-03。v0.7 の attribution_quote だけ直した。未テスト(既定にはしない)
 }
 DEFAULT_PROMPT = 'v0.6'
 
