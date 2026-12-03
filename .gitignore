@@ -83,3 +83,7 @@ screening/rescreen_bodyshape/rescreen_stage2_sheet_*.xlsx
 screening/rescreen_bodyshape/result/
 # 体形の Phase 4 協議用シート(全評価者の判定を並べるため追跡しない)
 screening/rescreen_bodyshape/bodyshape_phase4_discussion.xlsx
+
+# 体形の追加分の Phase 4 判定シートと配布物(独立性のため追跡しない。完了後に `git add -f screening/phase4_bodyshape/*/phase4_bodyshape_sheet_*.xlsx`)
+screening/phase4_bodyshape/*/phase4_bodyshape_sheet_*.xlsx
+screening/phase4_bodyshape/*/pdf/
