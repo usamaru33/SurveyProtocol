@@ -86,14 +86,14 @@ def groups(qs, off):
                 covered |= r
         shown.sort(key=lambda x: x[4][0])
         pages = sorted({page_of(x[4][0], off) for x in shown} - {None})
-        rows.append(dict(start=g[0][4][0], runs=len({x[0] for x in g}), pages=pages,
+        rows.append(dict(start=g[0][4][0], span=(g[0][4][0], max(x[4][1] for x in g)), runs=len({x[0] for x in g}), pages=pages,
                          text='\n…\n'.join(x[2].strip() for x in shown), partly=False))
     seen = {}
     for x in qs:
         if x[3] == 'PARTLY':
             seen.setdefault(nh(x[2]), []).append(x)
     for k, xs in seen.items():
-        rows.append(dict(start=10 ** 9, runs=len({x[0] for x in xs}), pages=[xs[0][1]] if isinstance(xs[0][1], int) else [],
+        rows.append(dict(start=10 ** 9, span=None, runs=len({x[0] for x in xs}), pages=[xs[0][1]] if isinstance(xs[0][1], int) else [],
                          text=xs[0][2].strip(), partly=True))
     return rows
 
@@ -101,6 +101,7 @@ def groups(qs, off):
 ap = argparse.ArgumentParser()
 ap.add_argument('out')
 ap.add_argument('--version', default='v0.8')
+ap.add_argument('--dump', help='引用のまとまりを JSON にも書き出す(judge_handoff.py の入力)')
 ap.add_argument('--decisions', default=str(HERE.parent / 'provisional_decisions_20261121.csv'))
 a = ap.parse_args()
 
@@ -245,4 +246,7 @@ ws.auto_filter.ref = f'A1:I{len(passages) + 1}'
 ws.freeze_panes = 'E2'
 
 wb.save(a.out)
+if a.dump:
+    json.dump([dict(record_id=rid, field=f, no=j, extractor=ass.get(rid, {}).get('extractor', ''), **g) for rid, f, j, g in passages],
+              open(a.dump, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('papers', len(ids), 'passages', len(passages), 'dropped', dropped, dict(st_c), 'cost', round(cost, 2))

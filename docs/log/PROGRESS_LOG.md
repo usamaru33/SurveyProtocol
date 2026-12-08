@@ -2473,3 +2473,8 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
 - 配布(Drive への追加)はまだ。
 
 - 2026-12-08: Drive に追加(既存ファイルには触れていない)。`phase4/抽出/使用プロンプト/prompt_v0.8.txt`、`phase4/抽出/結果/Phase4_抽出結果_v0.8_暫定Include53件_1208.xlsx`(= `handoff_v0.8_53.xlsx`)。
+- 2026-12-08: 本番の抜き出し(引用のまとまり 3,794 個、全件)を AI で点検した(`judge_handoff.py` → `build_judge_xlsx.py`。ユーザー承認: 全件、見込み $14 → 実費 $7.56、159 束、失敗 0)。道具の点検用で、担当者用 Excel には載せない。
+  - 手がかりになる 78%(3 回とも出た 87%・2 回 74%・1 回 65%・一部だけ一致 77%)。
+  - 弱い列: non_visual_detail 37%(関係ない 113 個の多くは動きの計測の説明)、attribution_quote 56%(所有感の質問項目などが混ざる)。課題・測定項目・主な結果・分析人数は 9 割以上。
+  - 引用はあるが手がかりが 1 つも無い 論文×列: 82 組。
+  - 出力: `runs/claude-sonnet-5-5_v0.8/judge_handoff.json`・`judge_handoff_v0.8_53.xlsx`(追跡しない)。`handoff_check.xlsx` は `--dump` 追加の確認用(中身は handoff と同じ)。
