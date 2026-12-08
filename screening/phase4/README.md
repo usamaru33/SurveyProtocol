@@ -55,6 +55,7 @@ Phase 3b(Title/Abstract)のファイルは `../stage1/` など。
 | `run_locate.py` | 1 件ずつ LLM(`claude -p`)に渡して、応答をそのまま `runs/` に保存する。入力は `fulltext/txt/<record_id>.txt`。出力先は v0.2 が `runs/<model>/`、v0.3 が `runs/<model>_v0.3/` |
 | `verify_locate.py` | 引用が本文にあるかの照合と、実行どうしの比較(決定論的) |
 | `build_result_xlsx.py` | 結果を Excel にまとめる(列別の集計・論文×列・引用一覧・要確認の引用・3 回とも 0 件) |
+| `build_handoff_xlsx.py` | 抽出担当者に渡す Excel を作る(暫定 Include の論文。3 回分の引用を範囲の重なりで 1 行にまとめ、何回出たかを付ける。本文に無い引用は捨てる。記入シートに値・頁・メモの欄) |
 | `compare_v02_v03.py` | v0.2 と v0.3 のテスト結果を `build_result_xlsx.py` と同じ規則で比べる(画面に要約) |
 | `build_compare_xlsx.py` | v0.2 と v0.3 の比較を Excel にまとめる(概要・列別の比較・英語版だけ 0 件・範囲が大きく減った組など)。OneDrive `サーベイ_Phase4_AI抜き出しテスト結果_英語版_1124.xlsx` はこれで作った |
 | `diag36.py` | 本文と一致しなかった引用を、本文の最も近い箇所と並べて表示する(原因分けの下調べ) |
