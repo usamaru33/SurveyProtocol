@@ -20,9 +20,12 @@
 
 | 区分 | 列 | 値を入れるのは |
 |---|---|---|
-| 事実の列 | year・venue・field(書誌から自動)、n_total・n_analyzed・n_female・age_mean・age_group・sample_source、hmd、direction・factor_min/max・factor_levels・factor_raw、social、indiv_diff、null_effect | **AI**(3 回)+ 人の確認 |
+| 事実の列 | year・venue・venue_type(書誌から自動)、n_total・n_analyzed・n_female・age_mean・age_group・sample_source、hmd、direction・factor_min/max・factor_levels・factor_raw、social、indiv_diff、null_effect | **AI**(3 回)+ 人の確認 |
 | 分類の材料の列 | target・body_part・body_shape(→ 軸 1 の Global / Local / Perspective、RQ2)、nv_*・synchrony(→ 軸 1 の Uni / Multimodal)、dv_*(→ 軸 2)、attribution_quote(→ 軸 3)、task_*(通過判断と行為による推定の区別など解釈が要るため) | **人**(AI は Rev.31 どおり引用と頁だけ) |
 | 自由記述 | main_finding | 人(表の脚注用。AI の要約は使わない) |
+| 分野 | field | 人。媒体から自動で付けた `field_suggested` を目安として横に出す(下記 A) |
+
+人が入れる列は、Phase 4 の各論文のペアのうち 1 名が担当する(12/10 著者決定)。
 
 事実の列の確かめ方:
 1. AI を 3 回回し、値が食い違ったセルは全部人が見る。
@@ -44,7 +47,7 @@
 
 | 列 | 内容 |
 |---|---|
-| field | どの列の語彙か(hmd、body_part など) |
+| column | どの列の語彙か(hmd、body_part など) |
 | id | 値の ID(例 `HMD_VIVE_PRO`)。集計はこの ID で行う |
 | label | シートのプルダウンに出す名前 |
 | definition | どういうときにこの値を選ぶか(1 文) |
@@ -76,7 +79,8 @@
 | year | 整数 | 発行年 | 年ごとの件数(RQ4) |
 | venue | 文字列 | 正規化済みの媒体名(`venue_aliases.csv`) | 媒体の内訳 |
 | venue_type | 単一選択 | 会議 / 論文誌 | 〃 |
-| field | 単一選択 | HCI・CS / 心理・神経科学 / その他 | HCI と心理の比較(10/27 の宿題)。媒体 → 分野の対応表を作って自動で付ける |
+| field_suggested | 単一選択(自動) | HCI・CS / 心理・神経科学 / その他 | 媒体 → 分野の対応表から自動で付ける。**目安であり集計には使わない** |
+| field | 単一選択(人) | HCI・CS / 心理・神経科学 / その他 | HCI と心理の比較(10/27 の宿題)。担当者が `field_suggested` を見て決める。同じ媒体でも論文の中身で変えてよい |
 
 ### B. 参加者
 | 列 | 型 | 値 | 旧列 |
@@ -167,6 +171,6 @@
 ## 決めてほしいこと
 1. ~~1 行 = 1 実験でよいか(★3)~~ → 12/10 決定: 実験シート(1 行 = 1 実験)+ 操作シート(1 行 = 1 実験 × 1 操作対象)。操作対象が複数の実験は協議。
 2. 選択肢の過不足(特に hmd・task・dv)
-3. `field` を媒体から自動で付けてよいか
-4. 抽出を誰がやるか(従来どおりペアの 1 名か)
+3. ~~`field` を媒体から自動で付けてよいか~~ → 12/10 決定: 自動の値は目安(`field_suggested`)。採用する値(`field`)は人が決める。
+4. ~~抽出を誰がやるか~~ → 12/10 決定: 人が入れる列はペアの 1 名。
 5. 語彙表の運用: 新しい値を足すのは著者 1 人でよいか。提案をまとめるのはいつか(協議の前に 1 回か、週 1 回か)
