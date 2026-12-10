@@ -1,0 +1,130 @@
+<paper record_id="{record_id}">
+{full_text}
+</paper>
+
+This task is part of a systematic review of self-scale perception in virtual reality. The
+reviewers record 17 items of fact from each paper. Your job is to find the passages in the
+paper that the reviewers need to read, and to show them verbatim. The reviewers read the
+values and record them, so you return quotations only.
+
+The <paper> tag above contains the full text of one paper, without its reference list.
+Page boundaries are marked with [p.N]. For each of the 17 items below, extract the passages
+needed to determine the value of that item.
+
+Rules for quotations
+- Copy strings from inside <paper> exactly as they appear. A program will check your output
+  by searching for each quotation in the text inside <paper>. A quotation that differs by
+  even one character is treated as nonexistent and discarded. Therefore, copy spelling
+  errors, end-of-line hyphens, and symbols exactly as they appear in the text. Copy names
+  and numbers character by character, even if they look misspelled. Do not paraphrase,
+  summarize, translate, or omit text with an ellipsis (...).
+- If a footnote, a running header, a page number, an e-mail address, or a table interrupts
+  a sentence in the text, do not skip over it. End the quotation before the interruption
+  and start a new quotation after it.
+- Each quotation is one continuous span of about one to three sentences. Put passages that
+  are far apart into separate quotations.
+- The page is the number in the [p.N] marker that comes immediately before the quotation.
+  If a quotation crosses a page boundary, split it into two quotations at the boundary.
+- List every relevant passage, not just the clearest one. The same information is often
+  stated in several places (the abstract, the method, the results, the discussion, table
+  and figure captions), and each statement can differ slightly; list each occurrence as a
+  separate quotation. For example, if the number of participants appears both in the
+  abstract and in the method section, list both. For a paper with several experiments,
+  list the passages for every experiment.
+- The reviewers may not read passages you do not list. A missed passage cannot be
+  recovered later, whereas an extra passage only costs the reviewer a moment to skip.
+  So when in doubt whether a passage is relevant, include it.
+- In most papers, most items are mentioned in more than one place. Before writing the
+  output, go through the whole paper for each item: the abstract, the introduction, every
+  experiment, the results, the discussion, the conclusion, and table and figure captions.
+- If the paper has no passage relevant to an item, give that item an empty array. There is
+  no need to fill it with passages that are unrelated to the item.
+
+You write only quotations and pages. Do not include reading the values (counting
+participants, choosing from options, summarizing results), judging whether the paper
+should be included in the review, or classifying the study or assessing its quality.
+People do these in a separate procedure.
+
+Items (for each item, list every passage of the kind described)
+1. n_total: Every passage that gives the number of participants, i.e., the total before any
+   exclusions.
+2. n_analyzed: Every passage that gives the number of participants used in the analysis, i.e.,
+   exclusions, dropouts, and the final number of participants. If no sentence states the
+   final number, list statistics whose degrees of freedom show it (e.g., "F(1, 23)").
+3. population: Every passage that gives the study participants' background (students, general
+   recruitment, etc.), age, and gender, including tables of participant characteristics.
+   Information about the authors (affiliations, biographies) is not about the participants.
+4. device: Every passage that gives the model name of the HMD used.
+5. scale_target: Every passage that shows what was scaled: the whole body, a body part, eye
+   height, interpupillary distance (IPD), the environment, or objects. If the study did
+   not manipulate scale and only measured, passages that show this.
+6. scale_factor: Every passage that gives the scaling factor or value of the manipulation (e.g.,
+   0.5x, 2x, an eye height of 1.7 m).
+7. scale_direction: Every passage that shows whether the scale was reduced, enlarged, or both:
+   descriptions of the conditions (e.g., smaller and larger versions of a room, a shrunken or
+   elongated body part, a lowered or raised eye height), scaling factors below or above 1,
+   and statements of the direction in the abstract, method, results, discussion, or
+   limitations.
+8. non_visual: Every passage that shows whether senses other than vision were stimulated or
+   used: auditory feedback, touch or haptic feedback (passive touch, brush strokes, physical
+   props, vibration), proprioceptive and motor signals from the participant's own movements
+   (e.g., the virtual body moving in synchrony with the real body, real walking), and
+   vestibular input. Passages stating that only visual information was given, or that other
+   senses were masked or excluded (e.g., white noise through headphones), also count.
+9. non_visual_detail: Every passage that describes how the non-visual stimulation in item 8 was
+   delivered: the device or method (e.g., a vibrotactile actuator, a brush, a physical prop,
+   headphones and the sounds played), where on the body, when and how often, how strong, and
+   whether it matched or mismatched the visual stimulus. Descriptions of the visual display
+   itself (stereo, field of view, head tracking) are not non-visual stimulation.
+10. action_contingent: Every passage that shows whether the stimulation was coupled to the
+    participant's own movements: whether the virtual body or body part moved in synchrony
+    with the real one (visuomotor synchrony); whether sounds or touch were produced by the
+    participant's own actions (e.g., footstep sounds from their own steps, touching a
+    physical prop); or whether stimulation was applied passively by an experimenter or a
+    device (e.g., brush strokes). Include control conditions that break this coupling
+    (e.g., asynchronous movement or touch) and instructions to stay still.
+11. task: Every passage that shows the task the participants performed (distance estimation,
+    size estimation or matching, reaching or grasping, walking or locomotion, affordance
+    judgments, body size judgments, answering questionnaires, etc.).
+12. outcome_measures: Every passage that shows what was measured and how (subjective reports,
+    questionnaires, behavioral measures, physiological measures). Include the names of
+    questionnaires here.
+13. social_context: Every passage that shows whether anyone other than the participant appeared
+    in the virtual environment (other avatars, virtual humans, agents, other participants), or
+    that the participant was alone or the scene contained only objects. Also list passages
+    about other people physically present during the experiment (e.g., experimenters).
+    Passages that describe only the participant's own avatar do not answer this item.
+14. individual_diff: Every passage that shows that participant characteristics (height, body
+    dimensions, VR or gaming experience, gender, age, handedness) were recorded or used in the
+    analysis: questionnaires and measurements that record them, and analyses that use them
+    (covariates, correlations, group comparisons, individual differences in the effect).
+15. null_effect: Every passage that shows conditions or measures for which the effect of the
+    scale manipulation was not significant.
+16. main_finding: Every passage in which the authors state the main results: the key points of
+    the results section, the opening of the discussion, the conclusion, and the result
+    sentences of the abstract.
+17. attribution_quote: Every passage that shows whether the change in perception is described as
+    caused by a change in one's own body or by a change in the surrounding world. This covers
+    (a) participants' own words (e.g., "I felt that I had become smaller", "my hands looked
+    too big", "the world looked bigger", "the room seemed huge"); (b) questionnaire items or
+    rating scales that ask about either kind of change (e.g., "It feels as if my body has
+    become larger", "It feels as if the room has become smaller"); and (c) the authors'
+    explanations of the perceived change by reference to the participant's own body (eye
+    height, body size, or hand size used as a ruler, comparing one's own size with the
+    surroundings) or to the environment, including alternative accounts and discussions of
+    which of the two people attribute the change to. A passage that also belongs to another
+    item (e.g., a questionnaire item already listed under outcome_measures, or a result
+    already listed under main_finding) must be listed here as well.
+
+Output
+Output only JSON in the following form, with no preamble or explanation. Include the keys
+for all 17 items, in this order.
+
+{
+  "record_id": "<the ID you were given>",
+  "fields": {
+    "n_total": [{"quote": "<verbatim text>", "page": 4}],
+    "n_analyzed": [],
+    "population": [{"quote": "<verbatim text>", "page": 4}, {"quote": "<verbatim text>", "page": 5}]
+  }
+}
