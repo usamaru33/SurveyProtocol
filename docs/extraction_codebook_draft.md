@@ -13,15 +13,15 @@
   - **実験シート**: 1 行 = 1 実験。論文に実験が複数あれば行を分け、`exp_no` を振る(未決 ★3 の提案どおり)。B・C・E・F・G の列を書く。
   - **操作シート**: 1 行 = 1 実験 × 1 操作対象。D の列を書く。`paper_id` + `exp_no` で実験シートとつなぐ。実験シートの列を操作の行ごとに繰り返さないので、参加者数などが二重に数えられない。
 
-## 誰が値を入れるか(12/10 改訂案、未承認)
+## 誰が値を入れるか(12/10 著者承認)
 方針(12/10 著者): 事実の値は AI に入れさせ、人は一部を見て確かめる。**分類(軸 1〜3)は AI にやらせない**(再現性のため)。
 
 ただし抽出列の一部は分類の材料そのもの(値がそのまま軸の区分を決める)なので、AI に入れさせると分類を AI がやったのと同じになる。列を 2 つに分ける。
 
 | 区分 | 列 | 値を入れるのは |
 |---|---|---|
-| 事実の列 | year・venue・field(書誌から自動)、n_total・n_analyzed・n_female・age_mean・age_group・sample_source、hmd、direction・factor_min/max・factor_levels・factor_raw、task_*、social、indiv_diff、null_effect | **AI**(3 回)+ 人の確認 |
-| 分類の材料の列 | target・body_part・body_shape(→ 軸 1 の Global / Local / Perspective、RQ2)、nv_*・synchrony(→ 軸 1 の Uni / Multimodal)、dv_*(→ 軸 2)、attribution_quote(→ 軸 3) | **人**(AI は Rev.31 どおり引用と頁だけ) |
+| 事実の列 | year・venue・field(書誌から自動)、n_total・n_analyzed・n_female・age_mean・age_group・sample_source、hmd、direction・factor_min/max・factor_levels・factor_raw、social、indiv_diff、null_effect | **AI**(3 回)+ 人の確認 |
+| 分類の材料の列 | target・body_part・body_shape(→ 軸 1 の Global / Local / Perspective、RQ2)、nv_*・synchrony(→ 軸 1 の Uni / Multimodal)、dv_*(→ 軸 2)、attribution_quote(→ 軸 3)、task_*(通過判断と行為による推定の区別など解釈が要るため) | **人**(AI は Rev.31 どおり引用と頁だけ) |
 | 自由記述 | main_finding | 人(表の脚注用。AI の要約は使わない) |
 
 事実の列の確かめ方:
