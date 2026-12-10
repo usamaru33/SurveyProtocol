@@ -1,0 +1,15 @@
+﻿record_id,pair,reviewer_a,reviewer_b,extractor,distributed,doi,title
+R0877910b9,author×kataoka,author,kataoka,author,Y,10.1016/j.chb.2024.108376,Shaping health behaviors beyond reality: A full body illusion to experience the consequences of unhealthy snacking
+R581775bb4,author×watanabe,author,watanabe,author,Y,10.1371/journal.pone.0103428,"Owning an overweight or underweight body: Distinguishing the physical, experienced and virtual body"
+R70f315a56,kataoka×watanabe,kataoka,watanabe,kataoka,Y,10.1371/journal.pone.0140158,Developing a novel measure of body satisfaction using virtual reality
+R9244e981d,author×kataoka,author,kataoka,kataoka,Y,10.3389/frvir.2022.989676,Identifying emotions toward an overweight avatar in Virtual Reality: The moderating effects of visuotactile stimulation and drive for thinness
+R995d82790,author×watanabe,author,watanabe,watanabe,Y,10.1371/journal.pone.0016128,Multisensory stimulation can induce an illusion of larger belly size in immersive virtual reality
+R9b217661f,kataoka×watanabe,kataoka,watanabe,watanabe,Y,10.1007/s00426-022-01675-x,Impact of an overweight body representation in virtual reality on locomotion in a motor imagery task
+Ra25fcb8cd,author×kataoka,author,kataoka,author,Y,10.1016/j.jecp.2022.105518,Alice in Wonderland: The effects of body size and movement on children's size perception and body representation in virtual reality
+Ra5a5d6c99,author×watanabe,author,watanabe,author,Y,10.1109/tvcg.2025.3549171,The impact of avatar retargeting on pointing and conversational communication
+Rbf6ceaeaf,kataoka×watanabe,kataoka,watanabe,kataoka,Y,10.1007/s10055-026-01368-5,Virtual reality alters perceived functional body size
+Rc00ad1392,author×kataoka,author,kataoka,kataoka,Y,10.3389/fpsyg.2022.1003250,Sizing up the crowd: Assessing spatial integration difficulties in body size judgements across eating disorder symptomatology
+Rd218a66ce,author×watanabe,author,watanabe,watanabe,Y,10.1038/s44184-026-00221-6,Reshaping restriction: virtual embodiment modulates eating biases in anorexia nervosa
+Rd70fe1d6d,kataoka×watanabe,kataoka,watanabe,watanabe,Y,10.1089/cyber.2015.0226,Body image and anti-fat attitudes: An experimental study using a haptic virtual reality environment to replicate human touch
+Re06bf4a0e,author×kataoka,author,kataoka,author,Y,10.1109/tvcg.2026.3679092,Influence of avatar appearance and target distance on locomotion method selection in virtual reality
+Rea2b5d9b3,author×watanabe,author,watanabe,author,Y,10.3389/fpsyg.2025.1649698,"Examining the distinctiveness of body image and self-related constructs in eating disorders using virtual reality: the role of shape concerns, physical self-worth, and global self-worth"
