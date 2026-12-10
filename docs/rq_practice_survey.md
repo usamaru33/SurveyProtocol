@@ -47,8 +47,7 @@
 1. Petersen et al. 2015, "Guidelines for conducting systematic mapping studies in software engineering: An update"(IST)— 割合で答える RQ の根拠
 2. MacArthur et al. CHI 2021 — メタデータ型の問い
 3. Wei et al. CSCW 2025(arXiv 2410.11869)— RQ 3 本 + 概観節の構成
-4. Stefanidi et al. CHI 2023 — HCI のレビューの種別(本文を読んでから)
-5. PRISMA 2020 item 4 の解説 — RQ でなく目的でもよいことの根拠
+4. PRISMA 2020 item 4 の解説 — RQ でなく目的でもよいことの根拠
 
 ## 出典
 - PRISMA 2020 item 4: https://resources.equator-network.org/reporting-guidelines/prisma/items/objectives.html
