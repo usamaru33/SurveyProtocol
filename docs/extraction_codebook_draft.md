@@ -98,7 +98,7 @@
 | hmd | 語彙表 | 初期値: HTC Vive / Vive Pro(Pro 2 含む) / Oculus Rift DK1・DK2 / Rift CV1 / Rift S / Quest・Quest 2・Quest 3 / Valve Index / nVisor SX111 / NR | device |
 | hmd_proposal | 文字列 | 「新規提案」のときの原文の機種名 | device |
 
-初期値は v0.8 の引用(53 件)に出てきた機種から作った。
+初期値は v0.8 の引用(54 件 × 3 回)に出てきた機種から作った(12/10 集計: Vive 11・CV1 10・Vive Pro 9・Quest 8・nVisor 5・Index 4・DK1/DK2 4・Rift S 3 件)。1 件だけの機種(Varjo・Oculus Go・Sony HMZ-T2・Virtuality Visette Pro)は初期値に入れず、語彙表の「新規提案」で足す。
 
 ### D. 操作(何をどう変えたか)— 操作シート、1 行 = 1 実験 × 1 操作対象
 | 列 | 型 | 値 | 旧列 |
@@ -139,12 +139,19 @@
 | task_manipulation | 0/1 | 物体の把持・選択・操作 | task |
 | task_locomotion | 0/1 | 移動・探索 | task |
 | task_exposure | 0/1 | 身体所有感の誘導・観察だけ | task |
+| task_matching | 0/1 | 調整・マッチング(比較物の大きさ・位置を動かして合わせる。method of adjustment) | task |
+| task_comparison | 0/1 | 比較判断(2 肢強制選択など、2 つを比べて答える) | task |
+| task_avatar_rating | 0/1 | アバターの評定・選択(体の違う複数のアバターから自分に近いものを選ぶ・評定する) | task |
+| task_other | 語彙表 | 上のどれにも当たらない課題(形状の識別・空間記憶など、スケールと関係ない主課題を含む) | task |
 | dv_questionnaire | 0/1 | 質問紙(所有感・存在感など主観) | outcome_measures |
 | dv_size_estimate | 0/1 | サイズ・距離の推定値 | outcome_measures |
 | dv_behavior | 0/1 | 行動指標(時間・精度・軌跡) | outcome_measures |
 | dv_physio | 0/1 | 生理指標(EDA・心拍など) | outcome_measures |
 | dv_drift | 0/1 | 固有感覚ドリフト | outcome_measures |
 | dv_threshold | 0/1 | 心理物理の閾値(JND・PSE) | outcome_measures |
+| dv_body_image | 0/1 | 身体イメージ・満足度(Figure Rating Scale、Body Image State Scale など) | outcome_measures |
+
+選択肢は v0.8 の引用(54 件 × 3 回)をキーワードで数えて決めた(12/10)。課題: 言語・数値報告 25・行為による推定 11・把持・操作 8・通過・到達 5・誘導・観察 4・移動 3 件、追加した 3 つは各 1〜5 件。測定: 質問紙 40・行動指標 20・サイズ推定 約 19・閾値 3・生理 2・ドリフト 2 件。身体イメージはこの 54 件では 1 件だが、体形の追加分 14 件で主な測定になるので入れた。酔い(SSQ、7 件)はスケールの研究では統制のための測定がほとんどで RQ に効かないので入れない。
 
 ### G. その他
 | 列 | 型 | 値 | 旧列 |
@@ -170,7 +177,7 @@
 
 ## 決めてほしいこと
 1. ~~1 行 = 1 実験でよいか(★3)~~ → 12/10 決定: 実験シート(1 行 = 1 実験)+ 操作シート(1 行 = 1 実験 × 1 操作対象)。操作対象が複数の実験は協議。
-2. 選択肢の過不足(特に hmd・task・dv)
+2. ~~選択肢の過不足(特に hmd・task・dv)~~ → 12/10 決定: HMD は初期値 8 機種のまま、課題に 3 つ(調整・マッチング / 比較判断 / アバターの評定・選択)、測定に身体イメージ・満足度を追加。酔いは入れない。
 3. ~~`field` を媒体から自動で付けてよいか~~ → 12/10 決定: 自動の値は目安(`field_suggested`)。採用する値(`field`)は人が決める。
 4. ~~抽出を誰がやるか~~ → 12/10 決定: 人が入れる列はペアの 1 名。
 5. 語彙表の運用: 新しい値を足すのは著者 1 人でよいか。提案をまとめるのはいつか(協議の前に 1 回か、週 1 回か)
