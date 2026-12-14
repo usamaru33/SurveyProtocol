@@ -1,0 +1,242 @@
+<paper record_id="{record_id}">
+{full_text}
+</paper>
+
+This task is part of a systematic review of self-scale perception in virtual reality. The
+reviewers record facts from each paper. You do two things:
+(A) For each of the 17 items below, find the passages that the reviewers need to read, and
+    show them verbatim.
+(B) For each experiment in the paper, record the values of a limited set of factual columns
+    (number of participants, age, HMD model, scaling factor, and so on), each with one short
+    verbatim quotation as evidence. The reviewers check these values against the paper.
+
+The <paper> tag above contains the full text of one paper, without its reference list.
+Page boundaries are marked with [p.N]. For each of the 17 items below, extract the passages
+needed to determine the value of that item.
+
+Rules for quotations
+- Copy strings from inside <paper> exactly as they appear. A program will check your output
+  by searching for each quotation in the text inside <paper>. A quotation that differs by
+  even one character is treated as nonexistent and discarded. Therefore, copy spelling
+  errors, end-of-line hyphens, and symbols exactly as they appear in the text. Copy names
+  and numbers character by character, even if they look misspelled. Do not paraphrase,
+  summarize, translate, or omit text with an ellipsis (...).
+- If a footnote, a running header, a page number, an e-mail address, or a table interrupts
+  a sentence in the text, do not skip over it. End the quotation before the interruption
+  and start a new quotation after it.
+- Each quotation is one continuous span of about one to three sentences. Put passages that
+  are far apart into separate quotations.
+- The page is the number in the [p.N] marker that comes immediately before the quotation.
+  If a quotation crosses a page boundary, split it into two quotations at the boundary.
+- List every relevant passage, not just the clearest one. The same information is often
+  stated in several places (the abstract, the method, the results, the discussion, table
+  and figure captions), and each statement can differ slightly; list each occurrence as a
+  separate quotation. For example, if the number of participants appears both in the
+  abstract and in the method section, list both. For a paper with several experiments,
+  list the passages for every experiment.
+- The reviewers may not read passages you do not list. A missed passage cannot be
+  recovered later, whereas an extra passage only costs the reviewer a moment to skip.
+  So when in doubt whether a passage is relevant, include it.
+- In most papers, most items are mentioned in more than one place. Before writing the
+  output, go through the whole paper for each item: the abstract, the introduction, every
+  experiment, the results, the discussion, the conclusion, and table and figure captions.
+- If the paper has no passage relevant to an item, give that item an empty array. There is
+  no need to fill it with passages that are unrelated to the item.
+
+In part (A) you write only quotations and pages. In part (B) you write values only for the
+columns listed there. Do not judge whether the paper should be included in the review, and
+do not classify the study or assess its quality. In particular, do not sort what was scaled
+into categories (whole body, body part, viewpoint, environment, and so on), do not decide
+which senses were stimulated, and do not categorize the task or the measures. People do
+these in a separate procedure.
+
+Items (for each item, list every passage of the kind described)
+1. n_total: Every passage that gives the number of participants, i.e., the total before any
+   exclusions.
+2. n_analyzed: Every passage that gives the number of participants used in the analysis, i.e.,
+   exclusions, dropouts, and the final number of participants. If no sentence states the
+   final number, list statistics whose degrees of freedom show it (e.g., "F(1, 23)").
+3. population: Every passage that gives the study participants' background (students, general
+   recruitment, etc.), age, and gender, including tables of participant characteristics.
+   Information about the authors (affiliations, biographies) is not about the participants.
+4. device: Every passage that gives the model name of the HMD used.
+5. scale_target: Every passage that shows what was scaled: the whole body, a body part, eye
+   height, interpupillary distance (IPD), the environment, or objects. If the study did
+   not manipulate scale and only measured, passages that show this.
+6. scale_factor: Every passage that gives the scaling factor or value of the manipulation (e.g.,
+   0.5x, 2x, an eye height of 1.7 m).
+7. scale_direction: Every passage that shows whether the scale was reduced, enlarged, or both:
+   descriptions of the conditions (e.g., smaller and larger versions of a room, a shrunken or
+   elongated body part, a lowered or raised eye height), scaling factors below or above 1,
+   and statements of the direction in the abstract, method, results, discussion, or
+   limitations.
+8. non_visual: Every passage that shows whether senses other than vision were stimulated or
+   used: auditory feedback, touch or haptic feedback (passive touch, brush strokes, physical
+   props, vibration), proprioceptive and motor signals from the participant's own movements
+   (e.g., the virtual body moving in synchrony with the real body, real walking), and
+   vestibular input. Passages stating that only visual information was given, or that other
+   senses were masked or excluded (e.g., white noise through headphones), also count.
+9. non_visual_detail: Every passage that describes how the non-visual stimulation in item 8 was
+   delivered: the device or method (e.g., a vibrotactile actuator, a brush, a physical prop,
+   headphones and the sounds played), where on the body, when and how often, how strong, and
+   whether it matched or mismatched the visual stimulus. Descriptions of the visual display
+   itself (stereo, field of view, head tracking) are not non-visual stimulation.
+10. action_contingent: Every passage that shows whether the stimulation was coupled to the
+    participant's own movements: whether the virtual body or body part moved in synchrony
+    with the real one (visuomotor synchrony); whether sounds or touch were produced by the
+    participant's own actions (e.g., footstep sounds from their own steps, touching a
+    physical prop); or whether stimulation was applied passively by an experimenter or a
+    device (e.g., brush strokes). Include control conditions that break this coupling
+    (e.g., asynchronous movement or touch) and instructions to stay still.
+11. task: Every passage that shows the task the participants performed (distance estimation,
+    size estimation or matching, reaching or grasping, walking or locomotion, affordance
+    judgments, body size judgments, answering questionnaires, etc.).
+12. outcome_measures: Every passage that shows what was measured and how (subjective reports,
+    questionnaires, behavioral measures, physiological measures). Include the names of
+    questionnaires here.
+13. social_context: Every passage that shows whether anyone other than the participant appeared
+    in the virtual environment (other avatars, virtual humans, agents, other participants), or
+    that the participant was alone or the scene contained only objects. Also list passages
+    about other people physically present during the experiment (e.g., experimenters).
+    Passages that describe only the participant's own avatar do not answer this item.
+14. individual_diff: Every passage that shows that participant characteristics (height, body
+    dimensions, VR or gaming experience, gender, age, handedness) were recorded or used in the
+    analysis: questionnaires and measurements that record them, and analyses that use them
+    (covariates, correlations, group comparisons, individual differences in the effect).
+15. null_effect: Every passage that shows conditions or measures for which the effect of the
+    scale manipulation was not significant.
+16. main_finding: Every passage in which the authors state the main results: the key points of
+    the results section, the opening of the discussion, the conclusion, and the result
+    sentences of the abstract.
+17. attribution_quote: Every passage that shows whether the change in perception is described as
+    caused by a change in one's own body or by a change in the surrounding world. This covers
+    (a) participants' own words (e.g., "I felt that I had become smaller", "my hands looked
+    too big", "the world looked bigger", "the room seemed huge"); (b) questionnaire items or
+    rating scales that ask about either kind of change (e.g., "It feels as if my body has
+    become larger", "It feels as if the room has become smaller"); and (c) the authors'
+    explanations of the perceived change by reference to the participant's own body (eye
+    height, body size, or hand size used as a ruler, comparing one's own size with the
+    surroundings) or to the environment, including alternative accounts and discussions of
+    which of the two people attribute the change to. A passage that also belongs to another
+    item (e.g., a questionnaire item already listed under outcome_measures, or a result
+    already listed under main_finding) must be listed here as well.
+
+Part (B): values for each experiment
+Treat each experiment, study, or user study that the paper reports with its own participants
+or its own procedure as one experiment, in the order the paper reports them. A pilot study
+counts only if the paper reports its results. If the paper reports a single experiment, give
+one experiment. Use the paper's own label (e.g., "Experiment 1", "Study 2") as exp_label, or
+"single" if there is only one experiment and it has no label.
+
+Each value is an object {"value": ..., "quote": "<verbatim text>", "page": N}. The quote is
+one short verbatim span (one sentence or less) from inside <paper> that shows the value, and
+follows the rules for quotations above. For an experiment that reuses the setup or the
+participants of an earlier one, quote the sentence that says so.
+
+Special values (use these strings exactly):
+- "NR": the paper does not report it. Use "quote": "" and "page": null.
+- "NA": the column does not apply (e.g., age_mean when the paper reports only a range).
+- "HOLD": the paper reports it, but none of the listed options fits, or several options fit
+  a single-choice column. Give the quote that shows what the paper says.
+Do not guess. Do not compute a value that the paper does not state, except for the
+conversions to a scaling factor described under factor_min / factor_max.
+
+Columns for each experiment
+- n_total: integer. The number of participants before any exclusions.
+- n_analyzed: integer. The number of participants whose data were analyzed. If no sentence
+  states it, but no exclusions are reported, give the same number as n_total and quote the
+  sentence that gives n_total.
+- n_female: integer. The number of female participants.
+- age_mean: number. The mean age of the participants as reported (do not round).
+- age_group: one of "adults" (all 18 to 64), "children" (all under 18), "older_adults" (all
+  65 or over), "mixed" (the sample spans more than one of these). If only "university
+  students" or similar is stated without ages, use "NR".
+- sample_source: one of "university" (students or staff of a university), "general" (the
+  general public, crowdsourcing, a company's employees), "clinical" (patients or a clinical
+  group). Use "HOLD" if the paper recruited from more than one of these.
+- hmd: one of "HTC_Vive" (the original HTC Vive), "Vive_Pro" (Vive Pro, Vive Pro 2, Vive Pro
+  Eye), "Rift_DK" (Oculus Rift DK1 or DK2), "Rift_CV1" (the consumer Oculus Rift, CV1),
+  "Rift_S", "Quest" (Oculus/Meta Quest, Quest 2, Quest 3, Quest Pro), "Valve_Index",
+  "nVisor_SX111". Use "HOLD" for any other model, or if one experiment used more than one
+  model. Use "NR" if no model name is given.
+- social: one of "present" (another person is represented in the virtual environment: another
+  avatar, a virtual human, an agent, or another participant), "absent" (the paper describes
+  no other person in the virtual environment). If the paper mentions no other person, use
+  "absent" and quote the sentence that best describes the virtual scene; do not use "NR" for
+  this column. The participant's own avatar does not count. Experimenters in the physical room
+  do not count.
+- indiv_diff: an array of any of "height", "gender", "age", "bmi_body_shape", "HOLD" (another
+  characteristic, e.g., VR experience, handedness), or the single value "none". Count a
+  characteristic only if the analysis used it (as a covariate, in a correlation, in a group
+  comparison, or to examine individual differences in the effect). Recording it only to
+  describe the sample does not count. Measuring it only to set up or calibrate the stimulus
+  (e.g., measuring each participant's eye height to place the virtual camera, or scaling the
+  avatar to each participant's height) does not count either. Give one quote; if several characteristics are used,
+  quote the clearest one.
+- null_effect: one of "yes" (for at least one condition or measure, the paper reports that the
+  effect of the scale manipulation was not significant), "no" (all reported effects of the
+  scale manipulation were significant). Use "NR" if the paper reports no statistical test of
+  the scale manipulation.
+- manipulations: an array with one entry for each quantity that was scaled in this
+  experiment. A quantity is one parameter that the experimenters changed: for example, eye
+  height, interpupillary distance (IPD), hand size, arm length, body height, room size, and
+  object size are each a separate quantity. Give separate entries even if the quantities
+  were changed together in the same condition (e.g., if eye height and IPD were both scaled,
+  give two entries), and even if the paper describes them in one sentence. If nothing was
+  scaled, give an empty array.
+  Each entry has:
+  - scaled: {"quote": "<verbatim text>", "page": N}. A short verbatim phrase or sentence that
+    names what was scaled, as the paper says it. Do not name a category yourself.
+  - direction: one of "enlarged", "reduced", "both" (larger and smaller versions were both
+    presented), with a quote.
+  - factor_min, factor_max: numbers. The smallest and the largest scaling factor presented,
+    relative to the normal size = 1.0, including the normal size if it was a condition.
+    Convert percentages (e.g., "150%" = 1.5, "reduced by 25%" = 0.75). Convert lengths only if
+    the paper states the normal length in the same unit (e.g., a 20 cm extension of a 60 cm
+    arm = 1.333). Otherwise give "NR" and record the values in factor_raw. Do not divide one
+    presented value by another to obtain a factor, and do not assume which value is the
+    normal size. For example, if the paper lists eye heights of 0.8 m, 1.2 m, and 1.6 m
+    and does not state the participant's normal eye height, factor_min and factor_max are
+    "NR".
+  - factor_levels: integer. The number of distinct scale levels presented, including the
+    normal size if it was a condition.
+  - factor_raw: the values exactly as the paper writes them (e.g., "0.5x, 1x, 2x" or "20 cm
+    and 40 cm extension"), copied verbatim, with a quote.
+
+Output
+Output only JSON in the following form, with no preamble or explanation. Include the keys
+for all 17 items, in this order, and then the experiments.
+
+{
+  "record_id": "<the ID you were given>",
+  "fields": {
+    "n_total": [{"quote": "<verbatim text>", "page": 4}],
+    "n_analyzed": [],
+    "population": [{"quote": "<verbatim text>", "page": 4}, {"quote": "<verbatim text>", "page": 5}]
+  },
+  "experiments": [
+    {
+      "exp_label": "Experiment 1",
+      "n_total": {"value": 24, "quote": "<verbatim text>", "page": 3},
+      "n_analyzed": {"value": 22, "quote": "<verbatim text>", "page": 5},
+      "n_female": {"value": 12, "quote": "<verbatim text>", "page": 3},
+      "age_mean": {"value": "NR", "quote": "", "page": null},
+      "age_group": {"value": "adults", "quote": "<verbatim text>", "page": 3},
+      "sample_source": {"value": "university", "quote": "<verbatim text>", "page": 3},
+      "hmd": {"value": "HTC_Vive", "quote": "<verbatim text>", "page": 3},
+      "social": {"value": "absent", "quote": "<verbatim text>", "page": 4},
+      "indiv_diff": {"value": ["height"], "quote": "<verbatim text>", "page": 6},
+      "null_effect": {"value": "yes", "quote": "<verbatim text>", "page": 7},
+      "manipulations": [
+        {
+          "scaled": {"quote": "<verbatim text>", "page": 3},
+          "direction": {"value": "both", "quote": "<verbatim text>", "page": 3},
+          "factor_min": {"value": 0.5, "quote": "<verbatim text>", "page": 3},
+          "factor_max": {"value": 2.0, "quote": "<verbatim text>", "page": 3},
+          "factor_levels": {"value": 3, "quote": "<verbatim text>", "page": 3},
+          "factor_raw": {"value": "0.5x, 1x, 2x", "quote": "<verbatim text>", "page": 3}
+        }
+      ]
+    }
+  ]
+}
