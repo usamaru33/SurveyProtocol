@@ -2546,8 +2546,8 @@ stage 2 シート（Kataoka 363件 / Watanabe 346件）を生成し配布して�
 - **案が決まった**(共同評価者と相談のうえ著者の決定): 抽出は人が書き、1 論文 1 人で独立に行う。AI の結果は補助として、書く列のすぐ右に並べる → **Rev.37**(`protocol_changelog.md`、`rule.md`、コードブック)。
   - AI の値(2/3 一致 + 根拠の引用と頁): n_total・hmd・factor_min・factor_max・factor_raw。hmd はシートの選択肢の名前に直した。3 回ばらばらの「要確認」は hmd の 1 件だけ。
   - AI の切り抜き(引用と頁だけ): 手がかり・同期・測定・帰属(実験ごとに論文単位の切り抜き)、操作対象(操作ごとの「何を変えたか」)、体形(操作ごとの向きの根拠)。これらの列は AI に値を付けさせていないので、値は出せない。
-- 抽出シートを作り直した(`build_extraction_sheet.py`)。件数は Rev.36 と同じ(著者 19 本・30 実験・20 操作、片岡さん 12・18・17、渡辺さん 22・30・34)。協議フラグは列がずれたので Excel で再確認(同じ対象 0/0、違う対象 1/1、1 行だけの実験 0)。
-- **体形の追加分(Phase 4 全文評価)**: 渡辺さんのシートを `screening/phase4_bodyshape/watanabe/phase4_bodyshape_sheet_watanabe_20261215.xlsx` に格納(.gitignore 対象)。9 件すべて記入済み: Include 6、Exclude 3(`Rbf6ceaeaf` I-1・I-2・O が N、`Rd218a66ce` P・I-2 が N、`Rea2b5d9b3` I-1 以降 N)。根拠・メモ欄と抽出の列は空。著者と片岡さんのシートは未記入。
+- 抽出シートを作り直した(`build_extraction_sheet.py`)。件数は Rev.36 と同じ(著者 19 本・30 実験・20 操作、片岡さん 12・18・17、渡部さん 22・30・34)。協議フラグは列がずれたので Excel で再確認(同じ対象 0/0、違う対象 1/1、1 行だけの実験 0)。
+- **体形の追加分(Phase 4 全文評価)**: 渡部さんのシートを `screening/phase4_bodyshape/watanabe/phase4_bodyshape_sheet_watanabe_20261215.xlsx` に格納(.gitignore 対象)。9 件すべて記入済み: Include 6、Exclude 3(`Rbf6ceaeaf` I-1・I-2・O が N、`Rd218a66ce` P・I-2 が N、`Rea2b5d9b3` I-1 以降 N)。根拠・メモ欄と抽出の列は空。著者と片岡さんのシートは未記入。
 - 次回:
   1. Drive の「A列：抽出用チェックシート」を Rev.37 版に差し替え(旧版のゴミ箱は許可を得てから)
   2. PR #70 に Rev.37 を push、マージ
