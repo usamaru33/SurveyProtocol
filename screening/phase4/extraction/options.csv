@@ -2,15 +2,6 @@
 field,HCI・CS,分野。venue を目安に、論文の中身で決める
 field,心理・神経科学,
 field,その他,
-age_group,成人,対象者の年齢層
-age_group,子ども,
-age_group,高齢者,
-age_group,混在,
-age_group,NR,
-sample_source,大学(学生・職員),参加者の集め方
-sample_source,一般,
-sample_source,臨床群,
-sample_source,NR,
 hmd,HTC Vive,参加者がかぶった HMD。選択肢にない機種は 保留 にして機種名をメモ
 hmd,Vive Pro(Pro 2 含む),
 hmd,Oculus Rift DK1・DK2,
@@ -21,86 +12,31 @@ hmd,Valve Index,
 hmd,nVisor SX111,
 hmd,保留,
 hmd,NR,
-social,他者のアバターあり,他者のアバターがいたか。記述がなければ なし
-social,なし,
-indiv_height,1,個人差として分析した: 身長
-indiv_height,0,当てはまらない
-indiv_gender,1,個人差として分析した: 性別
-indiv_gender,0,当てはまらない
-indiv_age,1,個人差として分析した: 年齢
-indiv_age,0,当てはまらない
-indiv_bmi,1,個人差として分析した: BMI・体形
-indiv_bmi,0,当てはまらない
-indiv_hold,1,個人差として分析した: 保留(上のどれでもない)
-indiv_hold,0,当てはまらない
-indiv_none,1,個人差の分析なし(刺激の調整のためだけに測った特徴は数えない)
-indiv_none,0,当てはまらない
-null_effect,効果なしの条件あり,スケールの操作で効果が出なかった条件があるか
-null_effect,なし,
-null_effect,NR,
 nv_touch,1,触覚(視覚と対応した接触・物体への接触)
 nv_touch,0,当てはまらない
 nv_audio,1,聴覚(操作の一部として変わる音。全条件で同じ音が鳴るだけは数えない)
 nv_audio,0,当てはまらない
-nv_proprio,1,固有感覚・運動(歩行、リーチなど自分の動き)
+nv_proprio,1,自分の動き(歩行、リーチなど。固有感覚・運動)
 nv_proprio,0,当てはまらない
 nv_vestibular,1,前庭
 nv_vestibular,0,当てはまらない
-nv_none,1,視覚のみ
-nv_none,0,当てはまらない
-synchrony,同期のみ,動きとの連動
+synchrony,同期のみ,自分の動きとアバター・視点の動きが連動したか
 synchrony,同期と非同期を比較,
 synchrony,非同期のみ,
 synchrony,なし・NR,
-task_estimate_verbal,1,サイズ・距離・身長の言語・数値報告
-task_estimate_verbal,0,当てはまらない
-task_estimate_action,1,行為による推定(手で幅を示す、ブラインドウォーク、リーチ)
-task_estimate_action,0,当てはまらない
-task_affordance,1,通過・到達できるかの判断
-task_affordance,0,当てはまらない
-task_manipulation,1,物体の把持・選択・操作
-task_manipulation,0,当てはまらない
-task_locomotion,1,移動・探索
-task_locomotion,0,当てはまらない
-task_exposure,1,身体所有感の誘導・観察だけ
-task_exposure,0,当てはまらない
-task_matching,1,調整・マッチング(比較物の大きさ・位置を動かして合わせる)
-task_matching,0,当てはまらない
-task_comparison,1,比較判断(2 肢強制選択など)
-task_comparison,0,当てはまらない
-task_avatar_rating,1,アバターの評定・選択(体の違う複数のアバターから選ぶ・評定する)
-task_avatar_rating,0,当てはまらない
-task_hold,1,保留: 上のどれにも当たらない課題
-task_hold,0,当てはまらない
-dv_questionnaire,1,質問紙(所有感・存在感など主観)
+dv_questionnaire,1,測定: 質問紙(所有感・存在感など主観)
 dv_questionnaire,0,当てはまらない
-dv_size_estimate,1,サイズ・距離の推定値
+dv_size_estimate,1,測定: サイズ・距離の推定(言葉・数値で答える、手で示す、合わせる、比べるを含む)
 dv_size_estimate,0,当てはまらない
-dv_behavior,1,行動指標(時間・精度・軌跡)
+dv_behavior,1,測定: 行動(通過・到達の判断、把持、移動の時間・精度・軌跡)
 dv_behavior,0,当てはまらない
-dv_physio,1,生理指標(EDA・心拍など)
-dv_physio,0,当てはまらない
-dv_drift,1,固有感覚ドリフト
-dv_drift,0,当てはまらない
-dv_threshold,1,心理物理の閾値(JND・PSE)
-dv_threshold,0,当てはまらない
-dv_body_image,1,身体イメージ・満足度(Figure Rating Scale など)
-dv_body_image,0,当てはまらない
+dv_other,1,測定: その他(生理指標、固有感覚ドリフト、閾値、身体イメージなど)
+dv_other,0,当てはまらない
 target,自己アバターの全身,大きさを変えた対象。「視点だけ」は体を変えずに眼高・IPD だけを変えた場合に限る
 target,自己アバターの部位,
 target,視点だけ,
 target,環境・物体,
 target,他者のアバター,
 target,保留,
-body_part,手,target = 自己アバターの部位のときだけ。それ以外は NA
-body_part,腕,
-body_part,脚,
-body_part,胴・腹部,
-body_part,保留,
-body_part,NA,
 body_shape,1,体形の変化(太る・痩せる)なら 1
 body_shape,0,当てはまらない
-direction,拡大,この変えた量の向き(基準より大きくしたか小さくしたか)
-direction,縮小,
-direction,両方,
-direction,NR,

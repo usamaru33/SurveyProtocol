@@ -15,6 +15,7 @@
 
 ## 誰が値を入れるか(12/10 著者承認)
 > **Rev.36(2026-12-15)で改訂:** 事実の列も人が書く。下の「事実の列は AI(3 回)+ 人の確認」と「事実の列の確かめ方」は取り下げ(記録として残す)。AI は引用と頁だけ。分野の `field_suggested` は作らず、媒体名を参照用に出す。
+> **Rev.36 追記(2026-12-15): 列を絞った。** 使う列は、実験シートが field・n_total・hmd・nv_touch・nv_audio・nv_proprio・nv_vestibular・synchrony・dv_questionnaire・dv_size_estimate・dv_behavior・dv_other(生理・ドリフト・閾値・身体イメージをまとめる)・attribution_quote・memo、操作シートが target・body_shape・factor_min・factor_max・factor_raw・needs_discussion・resolved_note・memo。下の表のそれ以外の列(task_*、参加者の属性、social、indiv_diff、null_effect、main_finding、body_part、direction、factor_levels、nv_none)は使わない(記録として残す)。
 
 方針(12/10 著者): 事実の値は AI に入れさせ、人は一部を見て確かめる。**分類(軸 1〜3)は AI にやらせない**(再現性のため)。
 

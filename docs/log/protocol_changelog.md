@@ -17,6 +17,15 @@
 5. 分野(`field`)は担当者が決める。目安として、書誌データ(`ResearchVR4.csv`)の媒体名を DOI(なければ題名)で引いて参照用に出す。Rev.35 の「媒体から自動で付けた分野(`field_suggested`)」は、媒体 → 分野の対応表がないので作らない。
 6. v0.9.1 の LLM の値(`screening/phase4/ai_extraction/runs/claude-sonnet-5-5_v0.9.1/`)は、記録として残すが抽出には使わない。
 
+7. **列を RQ と図表に使うものに絞る(同日追記、配布前)。** 残す列: 実験シートは field・n_total・hmd・nv_touch・nv_audio・nv_proprio・nv_vestibular・synchrony・dv_questionnaire・dv_size_estimate・dv_behavior・dv_other・attribution_quote・memo。操作シートは target・body_shape・factor_min・factor_max・factor_raw・needs_discussion・resolved_note・memo。削る列と理由:
+   - `nv_none`(他の手がかりが全部 0 なら視覚のみ)、`direction`(倍率の最小・最大から分かる)、`n_analyzed`(n_total と重なる)— ほかの列から分かる。
+   - `factor_levels`、`n_female`・`age_mean`・`age_group`・`sample_source`、`social`、`indiv_diff`、`null_effect`、`main_finding` — どの RQ・図表にも使わない。main_finding は記入の手間が最も大きく、結果の記述は attribution_quote で足りる(2026-12-15 著者の判断)。hmd は RQ に使わないが、手間が小さく概要の表と年推移に使うので残す(同)。
+   - `body_part` — 全身か部位かは target で分かる。部位は factor_raw とメモに書く。
+   - `task_*`(10 列)— 測定の種類と重なる(言語・数値の報告 ≒ サイズの推定、通過判断・把持 ≒ 行動)。
+   - `dv_*` は 7 列を 4 列にした。件数の少ない生理・ドリフト・閾値・身体イメージは `dv_other` にまとめる。
+   - 引用シートは、残した列に関係する 10 項目(1・4〜10・12・17)にした。
+   - 削った列は図表に出せなくなる(女性の割合・課題の内訳など)。
+
 ### 変更理由
 
 - 先行のレビューの抽出の分担を調べた(`docs/reference/extraction_division_survey.md`)。HCI・VR のレビューは人が分担して抽出するのが普通で(Stefanidi et al. CHI'23、Mottelson et al. TOCHI'23、Li et al. TVCG'25)、LLM に値を書かせた例は HCI・VR のトップでは見つからなかった(`ai_use_in_reviews_survey.md`)。LLM に値を書かせる正当化は「件数が多く人手では無理」が普通で、本サーベイの Include は 53 本(78 実験)なので当てはまらない(2026-12-15 著者の判断)。
@@ -27,7 +36,7 @@
 
 - `rule.md` 冒頭の改訂注記と §Phase 4 の Rev.35 の項に Rev.36 の注記を追加。Rev.35 の項は記録として残す。
 - `docs/extraction_codebook_draft.md` の「誰が値を入れるか」に Rev.36 の注記を追加。
-- 抽出シートを作り直した(`screening/phase4/ai_extraction/build_extraction_sheet.py`)。実験シートに field・参加者・HMD・他者・個人差・効果なしの列、操作シートに direction・factor_min/max・factor_levels・factor_raw の列を足し、引用シートを 17 項目にした。未配布・記入 0 件なので書き直しは出ない。
+- 抽出シートを作り直した(`screening/phase4/ai_extraction/build_extraction_sheet.py`)。列は上の 7 のとおり(実験シート 14 列、操作シート 8 列)。未配布・記入 0 件なので書き直しは出ない。
 - 確認シート(`value_check_*.xlsx`)は配布していない(Google Drive に置いただけ)。
 - 原稿: `main.tex` の「every automated step is deterministic」(L252–254・L542–551)との矛盾は Rev.35 より小さくなる(LLM は引用だけ)。改稿は承認ゲートに従う(未着手)。
 - 判定シート・PICOS・分類の手続きは変更なし。
