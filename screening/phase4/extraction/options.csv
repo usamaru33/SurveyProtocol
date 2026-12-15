@@ -1,4 +1,43 @@
 ﻿column,value,definition
+field,HCI・CS,分野。venue を目安に、論文の中身で決める
+field,心理・神経科学,
+field,その他,
+age_group,成人,対象者の年齢層
+age_group,子ども,
+age_group,高齢者,
+age_group,混在,
+age_group,NR,
+sample_source,大学(学生・職員),参加者の集め方
+sample_source,一般,
+sample_source,臨床群,
+sample_source,NR,
+hmd,HTC Vive,参加者がかぶった HMD。選択肢にない機種は 保留 にして機種名をメモ
+hmd,Vive Pro(Pro 2 含む),
+hmd,Oculus Rift DK1・DK2,
+hmd,Rift CV1,
+hmd,Rift S,
+hmd,Quest・Quest 2・Quest 3,
+hmd,Valve Index,
+hmd,nVisor SX111,
+hmd,保留,
+hmd,NR,
+social,他者のアバターあり,他者のアバターがいたか。記述がなければ なし
+social,なし,
+indiv_height,1,個人差として分析した: 身長
+indiv_height,0,当てはまらない
+indiv_gender,1,個人差として分析した: 性別
+indiv_gender,0,当てはまらない
+indiv_age,1,個人差として分析した: 年齢
+indiv_age,0,当てはまらない
+indiv_bmi,1,個人差として分析した: BMI・体形
+indiv_bmi,0,当てはまらない
+indiv_hold,1,個人差として分析した: 保留(上のどれでもない)
+indiv_hold,0,当てはまらない
+indiv_none,1,個人差の分析なし(刺激の調整のためだけに測った特徴は数えない)
+indiv_none,0,当てはまらない
+null_effect,効果なしの条件あり,スケールの操作で効果が出なかった条件があるか
+null_effect,なし,
+null_effect,NR,
 nv_touch,1,触覚(視覚と対応した接触・物体への接触)
 nv_touch,0,当てはまらない
 nv_audio,1,聴覚(操作の一部として変わる音。全条件で同じ音が鳴るだけは数えない)
@@ -61,3 +100,7 @@ body_part,保留,
 body_part,NA,
 body_shape,1,体形の変化(太る・痩せる)なら 1
 body_shape,0,当てはまらない
+direction,拡大,この変えた量の向き(基準より大きくしたか小さくしたか)
+direction,縮小,
+direction,両方,
+direction,NR,

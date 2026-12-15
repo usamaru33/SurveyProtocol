@@ -1,12 +1,12 @@
-"""人が値を書く抽出シートを作る(Rev.35。決定論的。LLM は使わない)。
+"""人が値を書く抽出シートを作る(Rev.36。決定論的。LLM は使わない)。
 
-対象は AI が引用だけを出して値を書いていない項目(17 項目のうち 5・8〜12・16・17):
-  操作対象(target・body_part・body_shape)、視覚以外の手がかり(nv_*)、同期(synchrony)、
-  課題(task_*)、測定(dv_*)、主な結果(main_finding)、帰属の引用(attribution_quote)。
-AI が値を書いた列(人数・HMD・倍率など)は value_check で確かめるので、ここには入れない。
+Rev.36 で、抽出の列はすべて人が書く(事実の列も)。LLM の値はシートに載せない。
+LLM は Rev.31 どおり、該当箇所の引用と頁だけを参考として引用シートに出す(17 項目)。
 
-実験と操作の行は AI の抽出(v0.9.1。3 回で数が違えば 1 回目)から作る。足りなければ担当者が行を足す。
-担当者 = assignment.csv の extractor。選択肢は options.csv(コードブックの D〜G)。
+実験と操作の行の枠は LLM の抽出(v0.9.1。3 回で数が違えば 1 回目)から作る(値は入れない)。
+足りなければ担当者が行を足し、余計な行は memo に「該当なし」と書く。
+担当者 = assignment.csv の extractor。選択肢は options.csv(コードブックの B〜G)。
+媒体名(venue)は DOI で data/merged/ResearchVR4.csv から引いて参照用に出す(field を決める目安)。
 
 使い方: python -X utf8 build_extraction_sheet.py <model_dir>
 出力: ../extraction/options.csv、../extraction/sheets/extraction_<担当者>.xlsx
@@ -30,6 +30,24 @@ BODY = Font(name=FONT, size=10)
 
 # (列, 型, 選択肢, 定義)
 COLS_EXP = [
+    ('field', 'one', ['HCI・CS', '心理・神経科学', 'その他'], '分野。venue を目安に、論文の中身で決める'),
+    ('n_total', 'num', None, '除外前の人数(整数)。書かれていなければ NR'),
+    ('n_analyzed', 'num', None, '分析に使った人数(整数)。NR 可'),
+    ('n_female', 'num', None, '女性の人数(整数)。NR 可。割合だけなら人数に直さず NR にしてメモ'),
+    ('age_mean', 'num', None, '平均年齢。NR 可'),
+    ('age_group', 'one', ['成人', '子ども', '高齢者', '混在', 'NR'], '対象者の年齢層'),
+    ('sample_source', 'one', ['大学(学生・職員)', '一般', '臨床群', 'NR'], '参加者の集め方'),
+    ('hmd', 'one', ['HTC Vive', 'Vive Pro(Pro 2 含む)', 'Oculus Rift DK1・DK2', 'Rift CV1', 'Rift S',
+                    'Quest・Quest 2・Quest 3', 'Valve Index', 'nVisor SX111', '保留', 'NR'],
+     '参加者がかぶった HMD。選択肢にない機種は 保留 にして機種名をメモ'),
+    ('social', 'one', ['他者のアバターあり', 'なし'], '他者のアバターがいたか。記述がなければ なし'),
+    ('indiv_height', '01', None, '個人差として分析した: 身長'),
+    ('indiv_gender', '01', None, '個人差として分析した: 性別'),
+    ('indiv_age', '01', None, '個人差として分析した: 年齢'),
+    ('indiv_bmi', '01', None, '個人差として分析した: BMI・体形'),
+    ('indiv_hold', '01', None, '個人差として分析した: 保留(上のどれでもない)'),
+    ('indiv_none', '01', None, '個人差の分析なし(刺激の調整のためだけに測った特徴は数えない)'),
+    ('null_effect', 'one', ['効果なしの条件あり', 'なし', 'NR'], 'スケールの操作で効果が出なかった条件があるか'),
     ('nv_touch', '01', None, '触覚(視覚と対応した接触・物体への接触)'),
     ('nv_audio', '01', None, '聴覚(操作の一部として変わる音。全条件で同じ音が鳴るだけは数えない)'),
     ('nv_proprio', '01', None, '固有感覚・運動(歩行、リーチなど自分の動き)'),
@@ -62,13 +80,21 @@ COLS_OP = [
      '大きさを変えた対象。「視点だけ」は体を変えずに眼高・IPD だけを変えた場合に限る'),
     ('body_part', 'one', ['手', '腕', '脚', '胴・腹部', '保留', 'NA'], 'target = 自己アバターの部位のときだけ。それ以外は NA'),
     ('body_shape', '01', None, '体形の変化(太る・痩せる)なら 1'),
+    ('direction', 'one', ['拡大', '縮小', '両方', 'NR'], 'この変えた量の向き(基準より大きくしたか小さくしたか)'),
+    ('factor_min', 'num', None, '倍率の最小(基準 = 1.0)。% や cm は倍率に直す。直せなければ NR'),
+    ('factor_max', 'num', None, '倍率の最大(基準 = 1.0)。直せなければ NR'),
+    ('factor_levels', 'num', None, '倍率の水準の数(基準を含む)'),
+    ('factor_raw', 'text', None, '論文の書き方のまま(例「20cm / 40cm 延長」)。書かれた値どうしを割って倍率を作らない'),
     ('needs_discussion', 'auto', None, '同じ実験の行の target が 2 種類以上なら自動で 1(式)。協議で確定したら resolved_note に結論を書く'),
     ('resolved_note', 'text', None, '協議の結論'),
     ('memo', 'text', None, '迷ったこと'),
 ]
-ITEMS8 = [('scale_target', '5 大きさを変えた対象'), ('non_visual', '8 視覚以外の手がかり'), ('non_visual_detail', '9 手がかりの詳細'),
-          ('action_contingent', '10 動きとの連動(同期)'), ('task', '11 課題'), ('outcome_measures', '12 測定'),
-          ('main_finding', '16 主な結果'), ('attribution_quote', '17 帰属')]
+ITEMS = [('n_total', '1 参加者数'), ('n_analyzed', '2 分析した人数'), ('population', '3 対象者'),
+         ('device', '4 HMD'), ('scale_target', '5 大きさを変えた対象'), ('scale_factor', '6 倍率'),
+         ('scale_direction', '7 向き'), ('non_visual', '8 視覚以外の手がかり'), ('non_visual_detail', '9 手がかりの詳細'),
+         ('action_contingent', '10 動きとの連動(同期)'), ('task', '11 課題'), ('outcome_measures', '12 測定'),
+         ('social_context', '13 他者'), ('individual_diff', '14 個人差'), ('null_effect', '15 効果なし'),
+         ('main_finding', '16 主な結果'), ('attribution_quote', '17 帰属')]
 
 
 def head(ws, names, ref_n):
@@ -98,6 +124,8 @@ def add_dv(ws, col_idx, typ, choices, n):
         f = '"1,0"'
     elif typ == 'one':
         f = '"' + ','.join(choices) + '"'
+        if len(f) > 255:
+            raise ValueError(f'list too long: {choices}')
     else:
         return
     dv = DataValidation(type='list', formula1=f, allow_blank=True)
@@ -106,24 +134,26 @@ def add_dv(ws, col_idx, typ, choices, n):
     dv.add(f'{L}2:{L}{n + 40}')  # 行を足しても使えるよう 40 行余分に
 
 
-def build(who, rids, exps, mans, quotes, titles):
+def build(who, rids, exps, mans, quotes, titles, venues):
     wb = Workbook()
     ws = wb.active
     ws.title = '説明'
     lines = [
         (f'抽出シート({who})', True),
-        ('AI が引用だけを出して値を書いていない項目を、人が書くシート(Rev.35)。人数・HMD・倍率などは value_check のシートで確かめる。', False),
+        ('抽出の列をすべて人が書くシート(Rev.36)。AI の値は載せていない。', False),
         ('', False),
         ('書くところ: 黄色の列。灰色の列は参照用(書かない)。', True),
-        ('  実験シート: 1 行 = 1 実験。手がかり・同期・課題・測定は 0/1 またはプルダウン。1 つの実験に複数当てはまれば全部 1。', False),
+        ('  実験シート: 1 行 = 1 実験。人数・年齢・倍率は数値(書かれていなければ NR)、それ以外はプルダウン。0/1 の列は当てはまれば全部 1。', False),
         ('  操作シート: 1 行 = 1 実験 × 1 変えた量。target を選ぶ。同じ実験で target が 2 種類以上になると needs_discussion が 1 になり、協議で確定する。', False),
-        ('  引用シート: AI が本文から抜き出した文(17 項目のうち該当する 8 項目)。値は必ず原文で確かめてから書く。', False),
+        ('  引用シート: AI が本文から抜き出した該当箇所(17 項目)。探す手間を減らすための参考。値は必ず論文本文で確かめて書く(AI は数字を写し間違えることがある)。', False),
         ('', False),
-        ('行が足りないとき: 実験・操作の行は AI の抽出から作った。AI が実験や変えた量を見落としていたら、行を足して同じ形で書く(record_id・exp_no・op_no も書く)。', False),
+        ('行の過不足: 実験・操作の行の枠は AI の抽出から作った(値は入れていない)。足りなければ行を足して同じ形で書く(record_id・exp_no・op_no も書く)。余計な行は memo に「該当なし」と書く。', False),
         ('選択肢に当てはまらないもの: 保留 を選ぶ(選択肢は固定。足さない)。書かれていない → NR、当てはまらない → NA。', False),
         ('空欄は「未記入」の意味。当てはまらない 0/1 の列は 0 を入れる。', False),
+        ('field(分野): venue(参照)を目安に、論文の中身で決める。venue が空欄の論文は書誌データに媒体がないもの(スノーボールで追加した分など)なので、論文で媒体を確かめる。', False),
+        ('数値の列: 論文に書かれた数をそのまま書く。自由度や表から推定しない。書かれていなければ NR。', False),
         ('', False),
-        ('列の定義(docs/extraction_codebook_draft.md の D〜G と同じ):', True),
+        ('列の定義(docs/extraction_codebook_draft.md の A〜G と同じ):', True),
     ]
     for t, b in lines:
         ws.append([t])
@@ -135,11 +165,11 @@ def build(who, rids, exps, mans, quotes, titles):
 
     # 実験シート
     we = wb.create_sheet('実験シート')
-    ref = ['record_id', 'title', 'exp_no', 'exp_label']
+    ref = ['record_id', 'title', 'venue(参照)', 'exp_no', 'exp_label']
     head(we, ref + [c[0] for c in COLS_EXP], len(ref))
     rows = [e for e in exps if e['record_id'] in rids]
     for e in rows:
-        we.append([e['record_id'], e['title'], e['exp'], e['exp_label']] + [None] * len(COLS_EXP))
+        we.append([e['record_id'], e['title'], venues.get(e['record_id'], ''), e['exp'], e['exp_label']] + [None] * len(COLS_EXP))
     n = len(rows)
     for j, (col, typ, ch, d) in enumerate(COLS_EXP, len(ref) + 1):
         add_dv(we, j, typ, ch, n)
@@ -153,10 +183,10 @@ def build(who, rids, exps, mans, quotes, titles):
         for c in row:
             c.font = BODY
             c.alignment = Alignment(vertical='top', wrap_text=True)
-    widths = [12, 30, 6, 12] + [7 if t == '01' else 14 if t == 'one' else 40 for _, t, _, _ in COLS_EXP]
+    widths = [12, 30, 22, 6, 12] + [7 if t == '01' else 9 if t == 'num' else 16 if t == 'one' else 40 for _, t, _, _ in COLS_EXP]
     for i, w in enumerate(widths, 1):
         we.column_dimensions[get_column_letter(i)].width = w
-    we.freeze_panes = 'E2'
+    we.freeze_panes = 'F2'
 
     # 操作シート
     wo = wb.create_sheet('操作シート')
@@ -172,7 +202,7 @@ def build(who, rids, exps, mans, quotes, titles):
     for r in range(2, no + 41):
         f = (f'=IF(A{r}="","",IF(SUMPRODUCT(($A$2:$A${no + 40}=A{r})*($B$2:$B${no + 40}=B{r})'
              f'*(${tL}$2:${tL}${no + 40}<>"")*(${tL}$2:${tL}${no + 40}<>{tL}{r}))>0,1,0))')
-        wo.cell(r, len(oref) + 4, f)
+        wo.cell(r, len(oref) + 1 + [c[0] for c in COLS_OP].index('needs_discussion'), f)
     for j, (col, typ, ch, d) in enumerate(COLS_OP, len(oref) + 1):
         add_dv(wo, j, typ, ch, no)
         wo.cell(1, j).comment = Comment(d, 'extraction')
@@ -185,7 +215,7 @@ def build(who, rids, exps, mans, quotes, titles):
         for c in row:
             c.font = BODY
             c.alignment = Alignment(vertical='top', wrap_text=True)
-    for i, w in enumerate([12, 6, 6, 50, 18, 12, 9, 12, 30, 30], 1):
+    for i, w in enumerate([12, 6, 6, 50] + [18 if t == 'one' else 9 if t in ('01', 'num', 'auto') else 30 for _, t, _, _ in COLS_OP], 1):
         wo.column_dimensions[get_column_letter(i)].width = w
     wo.freeze_panes = 'E2'
 
@@ -193,7 +223,7 @@ def build(who, rids, exps, mans, quotes, titles):
     wq = wb.create_sheet('引用シート')
     head(wq, ['record_id', 'title', '項目', '引用の数', '引用([p.頁] 本文の文。AI の 3 回分を合わせ重複を除く)'], 4)
     for rid in sorted(rids):
-        for it, ja in ITEMS8:
+        for it, ja in ITEMS:
             qs = quotes[rid].get(it, [])
             txt = '\n'.join(f'[p.{pg}] {q}' for q, pg in qs)
             if len(txt) > 32000:
@@ -214,17 +244,39 @@ def build(who, rids, exps, mans, quotes, titles):
     return n, no
 
 
+def load_venues():
+    """record_id -> 媒体名。assignment.csv の DOI(なければ題名)で ResearchVR4.csv を引く(会議名があれば会議名)。"""
+    import re
+    csv.field_size_limit(10 ** 9)
+    norm = lambda t: re.sub(r'[^a-z0-9]', '', (t or '').lower())
+    root = HERE.parents[2]
+    by_doi, by_title = {}, {}
+    for r in csv.DictReader(open(root / 'data' / 'merged' / 'ResearchVR4.csv', encoding='utf-8-sig')):
+        v = (r.get('Conference Name') or '').strip() or (r.get('Publication Title') or '').strip()
+        if not v:
+            continue
+        d = (r.get('DOI') or '').strip().lower()
+        if d:
+            by_doi[d] = v
+        by_title.setdefault(norm(r.get('Title')), v)
+    out = {}
+    for r in csv.DictReader(open(HERE.parent / 'assignment.csv', encoding='utf-8-sig')):
+        out[r['record_id']] = by_doi.get((r['doi'] or '').strip().lower()) or by_title.get(norm(r['title']), '')
+    return out
+
+
 def main():
     model = sys.argv[1]
     exps, mans, quotes, titles = gather(model)
     OUT.mkdir(parents=True, exist_ok=True)
     write_options()
+    venues = load_venues()
     assign = {r['record_id']: r['extractor'] for r in csv.DictReader(open(HERE.parent / 'assignment.csv', encoding='utf-8-sig'))}
     by = collections.defaultdict(set)
     for rid in quotes:
         by[assign[rid]].add(rid)
     for who, rids in sorted(by.items()):
-        n, no = build(who, rids, exps, mans, quotes, titles)
+        n, no = build(who, rids, exps, mans, quotes, titles, venues)
         print(who, 'papers', len(rids), 'experiments', n, 'operations', no)
 
 
