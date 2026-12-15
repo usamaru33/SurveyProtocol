@@ -31,6 +31,23 @@ Cochrane が根拠に挙げる実証: Buscemi et al. 2006(1 人抽出は 2 人�
 | *Systematic Literature Review of Using VR as a Social Platform in HCI Community*(arXiv 2410.11869) | CSCW 2025(ページの表記。未確認) | 全文判定は 2 人で半分ずつ。コーディングは **2 人が同じ 10 本を独立にコーディングして基準を作り、残りは各自** | κ なし。週 1 の協議で合意 |
 | Wei et al., *Towards Enhanced Learning through Presence*(arXiv 2504.13845) | 未確認(arXiv) | 第 1 著者が 10 本で項目を試作 → 全員で改訂 → **第 1・第 2 著者が全論文を独立に抽出** | κ なし。食い違いは協議 |
 
+### 森さんのサーベイ(原文で確認済み、2026-12-15 追記)
+
+**Li, Masuda, Schmidt, Mori, *Radiance Fields in XR: A Survey*, IEEE TVCG 31(11), 2025**(`SelfScaleSurvey/2508.04326v2 (1).pdf` §3)
+
+| 段階 | やり方 |
+|---|---|
+| 1 次の絞り込み(1,305 → 459 本) | Python のスクリプトで、本文(参考文献を除く)に XR のキーワードがあるかを機械的に判定 |
+| XR を扱っているかの判定(459 本) | 著者が手で判定。境界の論文は "separately discussed by all the authors altogether" |
+| 分類の軸を作る(365 本) | "each author was assigned a set of papers for full-text screening"。1 本に 2〜3 個のキーワードを付け、議論でテーマにまとめ、最後は著者 1 人が 9 テーマに整理 |
+| 分類する:XR に触れているだけの 299 本 | "each paper was allocated to one of the co-authors for tagging"(1 人で)。迷うものは全員の会議で投票 |
+| 分類する:XR を実際に扱った 66 本(本論の中心) | "two authors independently tagged each paper to ensure coherence and accuracy"。食い違いは全員で議論して合意 |
+
+- κ などの一致度は報告していない。
+- 方法の節に AI は出てこない。謝辞に、原稿の英語の言い換えに GPT-4o と Copilot を使ったとあるだけ。
+- 付録の表(GPU・評価方法など)の抽出を誰がどう行ったかは書いていない。
+- **周辺の大量の論文は 1 人、本論の中心は 2 人が独立に**、という 2 段構え。上の表の型でいうと、中心の 66 本の分類は ①、周辺は ④(迷うものだけ協議)。
+
 ## 4. まとめ
 
 | 型 | 中身 | 見つかった例 |
@@ -51,7 +68,8 @@ Cochrane が根拠に挙げる実証: Buscemi et al. 2006(1 人抽出は 2 人�
 | 事実の列(人数・HMD・倍率など) | AI が 3 回書く → 食い違いは全件、一致は 10% を抽出担当が確認 | ② の変形(1 人目が AI、確認は一部) |
 | 分類の材料の 8 項目 | 抽出担当 1 人が書く。操作対象が食い違えば協議 | ④(一部を全員で、がない) |
 
-- 事実の列は、Mottelson TOCHI'23(同じ分野・同じ項目を 3 人で重複なし、確認なし)より厳しい。
+- 事実の列は、Mottelson TOCHI'23(同じ分野・同じ項目を 3 人で重複なし、確認なし)より厳しい。森さんの TVCG'25 は事実の抽出の手順自体を書いていない。
+- 8 項目を森さんの水準に合わせるなら、**本論の中心(Include の 53 本)の 8 項目をペアの 2 人が独立に書き、食い違いを協議する**形になる。量は、森さんが 2 人で独立に分類した 66 本と同程度。
 - 8 項目は ④ で、HCI の多数派の ③ にも届いていない。Kitchenham §6.4.3 に沿うなら、**一部(例えば 10%)を全員(またはペアの 2 人)で抽出して一致を確かめる**のが最小の追加。軸 1〜3 の分類の材料になる列なので、査読で突かれるならここ。
 
 ## 6. 確かめていないこと
@@ -70,3 +88,4 @@ Cochrane が根拠に挙げる実証: Buscemi et al. 2006(1 人抽出は 2 人�
 - Deng et al. VRST 2025 (DOI 10.1145/3756884.3766029): https://cris.tuni.fi/ws/portalfiles/portal/164840942/How_Avatar_User_Visual_Incongruities_Impact_the_Sense_of_Embodiment_in_Virtual_Reality.pdf
 - VR as a Social Platform: https://arxiv.org/html/2410.11869v1
 - Wei et al.: https://arxiv.org/html/2504.13845v1
+- Li, Masuda, Schmidt, Mori, TVCG 2025: arXiv 2508.04326(リポジトリ内 `SelfScaleSurvey/2508.04326v2 (1).pdf`)
