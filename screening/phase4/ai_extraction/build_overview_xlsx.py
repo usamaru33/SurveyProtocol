@@ -17,6 +17,11 @@ from check_values import COLS, key
 FONT = 'Arial'
 MC = ['direction', 'factor_min', 'factor_max', 'factor_levels', 'factor_raw']
 CHECK = '要確認'
+ITEMS = [('n_total', '参加者数'), ('n_analyzed', '分析した人数'), ('population', '対象者・年齢・性別'), ('device', '装置(HMD)'),
+         ('scale_target', '大きさを変えた対象'), ('scale_factor', '倍率'), ('scale_direction', '方向'), ('non_visual', '視覚以外の手がかり'),
+         ('non_visual_detail', '手がかりの詳細'), ('action_contingent', '動きとの連動(同期)'), ('task', '課題'),
+         ('outcome_measures', '測定'), ('social_context', '他者の存在'), ('individual_diff', '個人差'), ('null_effect', '効果なし'),
+         ('main_finding', '主な結果'), ('attribution_quote', '帰属(何のせいと説明したか)')]
 
 
 def majority(vals):
@@ -75,7 +80,19 @@ def gather(model):
                         mf.append(c)
                 mr['flag'] = '; '.join(mf + (['操作の数が回ごとに違う'] if nm_diff else []))
                 mans.append(mr)
-    return exps, mans
+    quotes = {}
+    for rid in sorted(data['1']):
+        seen, out = set(), collections.defaultdict(list)
+        for k in '123':
+            for it, lst in ((data[k].get(rid) or {}).get('fields') or {}).items():
+                for q in lst if isinstance(lst, list) else []:
+                    t = (q.get('quote') or '').strip()
+                    n = ' '.join(t.split()).lower()
+                    if t and (it, n) not in seen:
+                        seen.add((it, n))
+                        out[it].append((' '.join(t.split()), q.get('page')))
+        quotes[rid] = out
+    return exps, mans, quotes, titles
 
 
 HEAD = Font(name=FONT, bold=True, color='FFFFFF')
@@ -124,7 +141,8 @@ def bar(ws, title, cats, vals, anchor, ytitle='実験の数', xtitle=None):
 
 def main():
     model, dst = sys.argv[1], sys.argv[2]
-    exps, mans = gather(model)
+    exps, mans, quotes, titles = gather(model)
+    papers = sorted(quotes)
     wb = Workbook()
 
     # 説明
@@ -142,7 +160,8 @@ def main():
         ('  実験データ: 1 行 = 1 実験。人数・年齢・HMD など', False),
         ('  操作データ: 1 行 = 1 実験 × 1 変えた量。方向・倍率', False),
         ('  グラフ: 数値の列(人数・女性の割合・平均年齢・倍率・水準の数)の分布。数はこのシートの式で実験データ・操作データから数えている', False),
-        ('  集計テーブル: 選択肢の列(年齢層・対象者・HMD・他者のアバター・個人差・効果なし・方向)の数', False),
+        ('  集計テーブル: 選択肢の列(年齢層・対象者・HMD・他者のアバター・個人差・効果なし・方向)の数と、17 項目の引用の数', False),
+        ('  引用(17項目): 1 行 = 1 論文 × 1 項目。AI が本文から抜き出した文(値は人が書く項目も含む)', False),
         ('', False),
         ('操作対象・手がかり・課題・測定・帰属などの分類の材料は、人が抽出シートで書くのでここには無い(Rev.35)。', False),
     ]
@@ -175,6 +194,22 @@ def main():
                    r['factor_levels'], r['factor_raw'], r['flag']])
     style_table(wm, len(mh), [12, 5, 4, 50, 10, 10, 10, 10, 30, 24])
     nm = len(mans) + 1
+
+    # 引用(17項目)
+    wq = wb.create_sheet('引用(17項目)')
+    qh = ['record_id', 'title', '項目', '項目(日本語)', '引用の数', '引用([p.頁] 本文の文。3 回分を合わせ重複を除く)']
+    wq.append(qh)
+    for rid in papers:
+        for it, ja in ITEMS:
+            qs_ = quotes[rid].get(it, [])
+            txt = '\n'.join(f'[p.{pg}] {q}' for q, pg in qs_)
+            if len(txt) > 32000:
+                txt = txt[:32000] + '…(以下略)'
+            wq.append([rid, titles.get(rid, ''), it, ja, len(qs_), txt])
+    style_table(wq, len(qh), [12, 30, 18, 18, 8, 110])
+    for row_ in wq.iter_rows(min_row=2):
+        row_[5].alignment = Alignment(wrap_text=True, vertical='top')
+    nq = wq.max_row
 
     E = "'実験データ'!"
     M = "'操作データ'!"
@@ -232,48 +267,83 @@ def main():
 
     # 集計テーブル
     wt = wb.create_sheet('集計テーブル')
-    wt['A1'] = '選択肢の列の数(1 実験 = 1 として数える。方向だけは 1 操作 = 1)'
-    wt['A1'].font = Font(name=FONT, bold=True, size=12)
-    row = 3
+    for k, (t, b) in enumerate([
+        ('選択肢の列の集計', True),
+        ('見方: 1 つの表が実験データの 1 列。「値」はその列に入りうる値、「意味」はその日本語訳、', False),
+        ('「実験の数」はその値になった実験がいくつあるか、「割合」は全実験(78)のうちの割合。', False),
+        ('例: 年齢層の表で adults が 46 なら、78 実験のうち 46 実験の参加者が全員 18〜64 歳だった、ということ。', False),
+        ('方向の表だけは実験ではなく操作(実験 × 変えた量、71)を数えている。最後の表は 17 項目の引用がいくつの論文で見つかったか。', False),
+    ], 1):
+        wt.cell(k, 1, t).font = Font(name=FONT, bold=b, size=12 if b else 10)
+    row = 7
 
     def table(title, rng, choices, total_rng, contains=False, unit='実験'):
         nonlocal row
         wt.cell(row, 1, title).font = Font(name=FONT, bold=True)
         row += 1
-        for j, h in enumerate(['値', unit + 'の数', '割合']):
+        for j, h in enumerate(['値', '意味', unit + 'の数', '割合']):
             c = wt.cell(row, 1 + j, h)
             c.font = HEAD
             c.fill = HFILL
         row += 1
-        first = row
-        for ch in choices:
+        for ch, meaning in choices:
             wt.cell(row, 1, ch).font = BODY
+            wt.cell(row, 2, meaning).font = BODY
             crit = f'"*{ch}*"' if contains else f'"{ch}"'
-            wt.cell(row, 2, f'=COUNTIF({rng},{crit})').font = BODY
-            wt.cell(row, 3, f'=IF(COUNTA({total_rng})=0,"",B{row}/COUNTA({total_rng}))').font = BODY
-            wt.cell(row, 3).number_format = '0%'
+            wt.cell(row, 3, f'=COUNTIF({rng},{crit})').font = BODY
+            wt.cell(row, 4, f'=IF(COUNTA({total_rng})=0,"",C{row}/COUNTA({total_rng}))').font = BODY
+            wt.cell(row, 4).number_format = '0%'
             row += 1
         wt.cell(row, 1, '合計(' + unit + ')').font = Font(name=FONT, bold=True)
-        wt.cell(row, 2, f'=COUNTA({total_rng})').font = Font(name=FONT, bold=True)
+        wt.cell(row, 3, f'=COUNTA({total_rng})').font = Font(name=FONT, bold=True)
         if contains:
             wt.cell(row + 1, 1, '1 実験に複数の値が入るので、数の合計は実験の数と一致しない').font = Font(name=FONT, size=9, italic=True)
             row += 1
         row += 2
 
+    SP = [('NR', '論文に書かれていない'), ('NA', '当てはまらない'), ('HOLD', '選択肢のどれにも当てはまらない(保留)'),
+          (CHECK, 'AI の 3 回がばらばら(人が確認)')]
+    sp = lambda *ks: [x for x in SP if x[0] in ks]
     R = lambda col: f"{E}${col}$2:${col}${ne}"
-    table('年齢層', R('J'), ['adults', 'children', 'older_adults', 'mixed', 'NR', 'NA', 'HOLD', CHECK], R('A'))
-    table('対象者', R('K'), ['university', 'general', 'clinical', 'NR', 'HOLD', CHECK], R('A'))
-    table('HMD', R('L'), ['HTC_Vive', 'Vive_Pro', 'Rift_DK', 'Rift_CV1', 'Rift_S', 'Quest', 'Valve_Index', 'nVisor_SX111', 'NR', 'HOLD', CHECK], R('A'))
-    table('他者のアバター', R('M'), ['present', 'absent', 'NR', 'HOLD', CHECK], R('A'))
-    table('個人差(分析に使った特性)', R('N'), ['height', 'gender', 'age', 'bmi_body_shape', 'HOLD', 'none', CHECK], R('A'), contains=True)
-    table('効果なしの条件', R('O'), ['yes', 'no', 'NR', CHECK], R('A'))
-    table('方向', f"{M}$E$2:$E${nm}", ['enlarged', 'reduced', 'both', 'NR', 'HOLD', CHECK], f"{M}$A$2:$A${nm}", unit='操作')
-    wt.column_dimensions['A'].width = 26
-    wt.column_dimensions['B'].width = 12
-    wt.column_dimensions['C'].width = 10
+    table('年齢層', R('J'), [('adults', '全員 18〜64 歳'), ('children', '全員 18 歳未満'), ('older_adults', '全員 65 歳以上'),
+                          ('mixed', '複数の年齢層にまたがる')] + sp('NR', 'NA', 'HOLD', CHECK), R('A'))
+    table('対象者', R('K'), [('university', '大学の学生・職員'), ('general', '一般(クラウドソーシング・企業など)'),
+                          ('clinical', '患者・臨床群')] + sp('NR', 'HOLD', CHECK), R('A'))
+    table('HMD', R('L'), [('HTC_Vive', 'HTC Vive(初代)'), ('Vive_Pro', 'Vive Pro / Pro 2 / Pro Eye'), ('Rift_DK', 'Oculus Rift DK1・DK2'),
+                       ('Rift_CV1', 'Oculus Rift(製品版 CV1)'), ('Rift_S', 'Oculus Rift S'), ('Quest', 'Quest / Quest 2 / 3 / Pro'),
+                       ('Valve_Index', 'Valve Index'), ('nVisor_SX111', 'NVIS nVisor SX111')] + sp('NR', 'HOLD', CHECK), R('A'))
+    table('他者のアバター', R('M'), [('present', '仮想環境に他者(アバター・エージェント)がいる'), ('absent', 'いない')] + sp('NR', 'HOLD', CHECK), R('A'))
+    table('個人差(分析に使った特性)', R('N'), [('height', '身長'), ('gender', '性別'), ('age', '年齢'), ('bmi_body_shape', 'BMI・体形'),
+                                    ('HOLD', 'それ以外の特性(VR 経験など)'), ('none', '分析に使っていない'), (CHECK, 'AI の 3 回がばらばら(人が確認)')],
+          R('A'), contains=True)
+    table('効果なしの条件', R('O'), [('yes', '少なくとも 1 つの条件・測定で、大きさの操作の効果が有意でなかった'),
+                              ('no', '大きさの操作の効果はすべて有意'), ('NR', '統計的な検定の報告がない'), (CHECK, 'AI の 3 回がばらばら(人が確認)')], R('A'))
+    table('方向', f"{M}$E$2:$E${nm}", [('enlarged', '大きくした'), ('reduced', '小さくした'), ('both', '大きくも小さくもした')]
+          + sp('NR', 'HOLD', CHECK), f"{M}$A$2:$A${nm}", unit='操作')
 
-    wb.move_sheet('グラフ', offset=-2)
-    wb.move_sheet('集計テーブル', offset=-2)
+    # 17 項目の引用がいくつの論文で見つかったか
+    Q = "'引用(17項目)'!"
+    wt.cell(row, 1, '17 項目の引用(AI が本文から抜き出した文。3 回分を合わせて重複を除いた)').font = Font(name=FONT, bold=True)
+    row += 1
+    for j, h in enumerate(['項目', '意味', '引用があった論文', '引用の数(合計)']):
+        c = wt.cell(row, 1 + j, h)
+        c.font = HEAD
+        c.fill = HFILL
+    row += 1
+    for it, ja in ITEMS:
+        wt.cell(row, 1, it).font = BODY
+        wt.cell(row, 2, ja).font = BODY
+        wt.cell(row, 3, f'=COUNTIFS({Q}$C$2:$C${nq},"{it}",{Q}$E$2:$E${nq},">0")').font = BODY
+        wt.cell(row, 4, f'=SUMIFS({Q}$E$2:$E${nq},{Q}$C$2:$C${nq},"{it}")').font = BODY
+        row += 1
+    wt.cell(row, 1, '論文の数').font = Font(name=FONT, bold=True)
+    wt.cell(row, 3, len(papers)).font = Font(name=FONT, bold=True)
+    wt.column_dimensions['A'].width = 26
+    wt.column_dimensions['B'].width = 46
+    wt.column_dimensions['C'].width = 14
+    wt.column_dimensions['D'].width = 14
+
+    wb._sheets = [wb[n] for n in ['説明', 'グラフ', '集計テーブル', '実験データ', '操作データ', '引用(17項目)']]
     wb.save(dst)
     print('experiments', len(exps), 'manipulations', len(mans))
 
