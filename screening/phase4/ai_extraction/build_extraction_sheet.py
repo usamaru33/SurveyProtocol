@@ -1,6 +1,6 @@
 """人が値を書く抽出シートを作る(Rev.37。決定論的。このスクリプトは LLM を呼ばない)。
 
-抽出の列はすべて人が書く(Rev.36)。1 論文 1 人(assignment.csv の extractor)。
+抽出の列はすべて人が書く(Rev.36)。1 論文 1 人(extraction_assignment.csv の extractor)。
 Rev.37 で、AI(v0.9.1、3 回)の結果を、書く列のすぐ右に灰青の参考列として並べる:
   - AI の値: 値を決めていた事実の列(n_total・hmd・factor_min・factor_max・factor_raw)。
     3 回のうち 2 回以上で同じ値(ばらばらなら「要確認」)と、その値の根拠の引用と頁。
@@ -11,7 +11,8 @@ Rev.37 で、AI(v0.9.1、3 回)の結果を、書く列のすぐ右に灰青の�
 
 実験と操作の行の枠は LLM の抽出(v0.9.1。3 回で数が違えば 1 回目)から作る(値は入れない)。
 足りなければ担当者が行を足し、余計な行は memo に「該当なし」と書く。
-担当者 = assignment.csv の extractor。選択肢は options.csv(コードブックの B〜G)。
+担当者 = ../extraction/extraction_assignment.csv の extractor(make_extraction_assignment.py で 3 人に均等に割り当て、Rev.37 追記)。
+対象は同ファイルの論文(Phase 4 本体の Include 53 本 + 体形の追加分の Include 9 本)。選択肢は options.csv(コードブックの B〜G)。
 媒体名(venue)は DOI で data/merged/ResearchVR4.csv から引いて参照用に出す(field を決める目安)。
 
 使い方: python -X utf8 build_extraction_sheet.py <model_dir>
@@ -30,6 +31,7 @@ from check_values import key
 
 FONT = 'Arial'
 OUT = HERE.parent / 'extraction'
+ASSIGN = OUT / 'extraction_assignment.csv'
 HEAD = Font(name=FONT, bold=True, color='FFFFFF')
 HFILL = PatternFill('solid', fgColor='305496')
 REF = PatternFill('solid', fgColor='EDEDED')   # 参照(書かない)
@@ -337,7 +339,7 @@ def build(who, rids, exps, mans, quotes, titles, venues, aiE, aiM):
 
 
 def load_venues():
-    """record_id -> 媒体名。assignment.csv の DOI(なければ題名)で ResearchVR4.csv を引く(会議名があれば会議名)。"""
+    """record_id -> 媒体名。extraction_assignment.csv の DOI(なければ題名)で ResearchVR4.csv を引く(会議名があれば会議名)。"""
     import re
     csv.field_size_limit(10 ** 9)
     norm = lambda t: re.sub(r'[^a-z0-9]', '', (t or '').lower())
@@ -352,7 +354,7 @@ def load_venues():
             by_doi[d] = v
         by_title.setdefault(norm(r.get('Title')), v)
     out = {}
-    for r in csv.DictReader(open(HERE.parent / 'assignment.csv', encoding='utf-8-sig')):
+    for r in csv.DictReader(open(ASSIGN, encoding='utf-8-sig')):
         out[r['record_id']] = by_doi.get((r['doi'] or '').strip().lower()) or by_title.get(norm(r['title']), '')
     return out
 
@@ -364,9 +366,16 @@ def main():
     write_options()
     venues = load_venues()
     aiE, aiM = ai_detail(model)
-    assign = {r['record_id']: r['extractor'] for r in csv.DictReader(open(HERE.parent / 'assignment.csv', encoding='utf-8-sig'))}
+    rows = list(csv.DictReader(open(ASSIGN, encoding='utf-8-sig')))
+    assign = {r['record_id']: r['extractor'] for r in rows}
+    titles = {r['record_id']: r['title'] for r in rows}
+    for e in exps:
+        e['title'] = titles.get(e['record_id'], e['title'])
+    missing = [r for r in assign if r not in quotes]
+    if missing:
+        raise SystemExit(f'AI の抽出が無い論文: {missing}')
     by = collections.defaultdict(set)
-    for rid in quotes:
+    for rid in assign:
         by[assign[rid]].add(rid)
     for who, rids in sorted(by.items()):
         n, no = build(who, rids, exps, mans, quotes, titles, venues, aiE, aiM)
