@@ -1,0 +1,42 @@
+﻿column,value,definition
+field,HCI・CS,分野。venue を目安に、論文の中身で決める
+field,心理・神経科学,
+field,その他,
+hmd,HTC Vive,参加者がかぶった HMD。選択肢にない機種は 保留 にして機種名をメモ
+hmd,Vive Pro(Pro 2 含む),
+hmd,Oculus Rift DK1・DK2,
+hmd,Rift CV1,
+hmd,Rift S,
+hmd,Quest・Quest 2・Quest 3,
+hmd,Valve Index,
+hmd,nVisor SX111,
+hmd,保留,
+hmd,NR,
+nv_touch,1,触覚(視覚と対応した接触・物体への接触)
+nv_touch,0,当てはまらない
+nv_audio,1,聴覚(操作の一部として変わる音。全条件で同じ音が鳴るだけは数えない)
+nv_audio,0,当てはまらない
+nv_proprio,1,自分の動き(歩行、リーチなど。固有感覚・運動)
+nv_proprio,0,当てはまらない
+nv_vestibular,1,前庭
+nv_vestibular,0,当てはまらない
+synchrony,同期のみ,自分の動きとアバター・視点の動きが連動したか
+synchrony,同期と非同期を比較,
+synchrony,非同期のみ,
+synchrony,なし・NR,
+dv_questionnaire,1,測定: 質問紙(所有感・存在感など主観)
+dv_questionnaire,0,当てはまらない
+dv_size_estimate,1,測定: サイズ・距離の推定(言葉・数値で答える、手で示す、合わせる、比べるを含む)
+dv_size_estimate,0,当てはまらない
+dv_behavior,1,測定: 行動(通過・到達の判断、把持、移動の時間・精度・軌跡)
+dv_behavior,0,当てはまらない
+dv_other,1,測定: その他(生理指標、固有感覚ドリフト、閾値、身体イメージなど)
+dv_other,0,当てはまらない
+target,自己アバターの全身,大きさを変えた対象。「視点だけ」は体を変えずに眼高・IPD だけを変えた場合に限る
+target,自己アバターの部位,
+target,視点だけ,
+target,環境・物体,
+target,他者のアバター,
+target,保留,
+body_shape,1,体形の変化(太る・痩せる)なら 1
+body_shape,0,当てはまらない
